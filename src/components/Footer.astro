@@ -1,0 +1,130 @@
+---
+import { Icon } from "astro-icon/components";
+import { EMAIL, GITHUB, LINKEDIN } from "../data/contact.js";
+
+const year = new Date().getFullYear();
+---
+
+<footer class="wrapper footer">
+  <section class="contact" id="contact" aria-labelledby="contact-title">
+    <div class="panel contact-main" style="--cloth: var(--skyway);">
+      <h2 class="contact-title" id="contact-title">Contact</h2>
+      <a class="email" href={`mailto:${EMAIL}`}>{EMAIL}</a>
+    </div>
+    {GITHUB && (
+      <a class="panel contact-link" href={GITHUB} style="--cloth: var(--morning-mist);" rel="me">
+        <Icon name="mdi:github" aria-hidden="true" />
+        <span>GitHub</span>
+      </a>
+    )}
+    {LINKEDIN && (
+      <a class="panel contact-link" href={LINKEDIN} style="--cloth: var(--lilac);" rel="me">
+        <Icon name="mdi:linkedin" aria-hidden="true" />
+        <span>LinkedIn</span>
+      </a>
+    )}
+  </section>
+
+  <p class="signoff">
+    <Icon name="mdi:map-marker-radius-outline" aria-hidden="true" class="signoff-pin" />
+    © {year} Hayoun K. · Los Angeles
+  </p>
+</footer>
+
+<style>
+  .footer {
+    padding-block: clamp(4rem, 9vw, 8rem) 2.5rem;
+  }
+
+  .contact {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) repeat(auto-fit, minmax(160px, 1fr));
+    min-height: clamp(220px, 28vh, 300px);
+  }
+
+  .contact-main {
+    padding: clamp(20px, 3vw, 44px);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 2rem;
+  }
+
+  .contact-title {
+    font-size: var(--size-title);
+  }
+
+  .email {
+    width: fit-content;
+    font-family: var(--font-display);
+    font-size: clamp(1.75rem, 4.5vw, 3.75rem);
+    font-weight: 600;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    overflow-wrap: anywhere;
+    text-decoration-thickness: 2px;
+    transition: background-color 0.3s var(--ease-out);
+  }
+
+  .email:hover {
+    background-color: var(--wax-yellow);
+  }
+
+  .contact-link {
+    padding: clamp(16px, 2vw, 28px);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.3s var(--ease-out);
+  }
+
+  .contact-link :global(svg) {
+    width: 1.75rem;
+    height: 1.75rem;
+  }
+
+  .contact-link span {
+    font-family: var(--font-display);
+    font-size: 1.375rem;
+  }
+
+  .contact-link:hover {
+    background-color: color-mix(in oklab, var(--cloth) 62%, var(--wax-yellow));
+  }
+
+  .contact-link:focus-visible {
+    outline-offset: -8px;
+  }
+
+  .signoff {
+    margin-top: 2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.9375rem;
+    color: var(--ink-soft);
+  }
+
+  .signoff :global(.signoff-pin) {
+    width: 1.1rem;
+    height: 1.1rem;
+    padding: 2px;
+    background-color: var(--icy-pink);
+    color: var(--ink);
+  }
+
+  @media (width < 720px) {
+    .contact {
+      grid-template-columns: 1fr;
+    }
+
+    .contact-link {
+      flex-direction: row;
+      align-items: center;
+      justify-content: flex-start;
+    }
+  }
+</style>

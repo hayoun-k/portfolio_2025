@@ -1,0 +1,246 @@
+---
+import { Icon } from "astro-icon/components";
+import Project from "./Project.astro";
+import { projects } from "../data/projects.js";
+
+const tools = [
+  { name: "HTML", icon: "mdi:language-html5" },
+  { name: "CSS", icon: "mdi:language-css3" },
+  { name: "JavaScript", icon: "mdi:language-javascript" },
+  { name: "React", icon: "mdi:react" },
+  { name: "Astro", icon: "lineicons:astro" },
+  { name: "Tailwind", icon: "mdi:tailwind" },
+];
+---
+
+<div class="wrapper">
+  <section class="cloth" id="work" aria-label="Introduction and selected work">
+    <div class="panel panel--greeting" style="grid-area: g; --cloth: var(--soft-white);">
+      <h1 class="greeting">Hello I'm Hayoun</h1>
+      <p class="lead">I like to bring ideas into web.</p>
+      <p class="role label">Frontend web developer</p>
+    </div>
+
+    <div class="panel panel--tools" style="grid-area: t; --cloth: var(--soft-white);">
+      <h2 class="visually-hidden">Tech stack</h2>
+      <ul class="tools">
+        {tools.map((tool) => (
+          <li>
+            <Icon name={tool.icon} aria-hidden="true" />
+            <span>{tool.name}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="panel panel--place" style="grid-area: l; --cloth: var(--icy-pink);">
+      <Icon name="mdi:map-marker-radius-outline" class="place-icon" aria-hidden="true" />
+      <p class="place">Los Angeles</p>
+      <p class="clock">
+        <span class="visually-hidden">Local time </span><time id="la-time">&nbsp;</time>
+      </p>
+    </div>
+
+    {projects.map((project, index) => <Project project={project} eager={index < 3} />)}
+  </section>
+</div>
+
+<script>
+  const el = document.getElementById("la-time");
+  const fmt = new Intl.DateTimeFormat("en-US", {
+    timeZone: "America/Los_Angeles",
+    hour: "numeric",
+    minute: "2-digit",
+  });
+  const tick = () => {
+    if (el) el.textContent = fmt.format(new Date());
+  };
+  tick();
+  setInterval(tick, 30_000);
+</script>
+
+<script src="./projectAnimation.js"></script>
+
+<style>
+  .cloth {
+    --course: clamp(180px, 22vh, 240px);
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-auto-rows: var(--course);
+    grid-template-areas:
+      "g g g g g a a a a a a a"
+      "g g g g g a a a a a a a"
+      "t t t l l b b b b c c c"
+      "t t t l l b b b b c c c"
+      "d d d d e e e e e f f f"
+      "d d d d e e e e e f f f";
+    position: relative;
+    margin-bottom: 1.5rem;
+  }
+
+  /* The hem: one ink stitch under the whole cloth. */
+  .cloth::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -10px;
+    border-bottom: 2px dashed var(--ink);
+    opacity: 0.55;
+  }
+
+  /* Every panel is a cut of cloth. Its border is its own hue pulled toward ink,
+     so where two panels meet the borders double into a darker kkiugi seam. */
+  :global(.panel) {
+    position: relative;
+    background-color: var(--cloth);
+    border: var(--seam-width) solid color-mix(in oklab, var(--cloth) 78%, var(--ink));
+  }
+
+  /* The ramie weave lives in the cloth itself; screenshots sit above it untouched. */
+  :global(.panel)::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: var(--weave);
+    mix-blend-mode: multiply;
+    opacity: 0.14;
+    pointer-events: none;
+  }
+
+  .panel--greeting {
+    padding: clamp(20px, 3vw, 44px);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .greeting {
+    font-size: var(--size-greeting);
+    letter-spacing: -0.025em;
+    line-height: 1;
+  }
+
+  .lead {
+    max-width: 22ch;
+    font-size: var(--size-lead);
+    line-height: 1.35;
+  }
+
+  .role {
+    margin-top: auto;
+  }
+
+  .panel--tools {
+    padding: clamp(16px, 2vw, 28px);
+    display: flex;
+    align-items: center;
+  }
+
+  .tools {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.9rem 1rem;
+  }
+
+  .tools li {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+
+  .tools li :global(svg) {
+    width: 1.5rem;
+    height: 1.5rem;
+    flex: none;
+  }
+
+  .panel--place {
+    padding: clamp(14px, 1.6vw, 22px);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 0.1rem;
+  }
+
+  .panel--place :global(.place-icon) {
+    width: 1.5rem;
+    height: 1.5rem;
+    margin-bottom: auto;
+  }
+
+  .place {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.15;
+  }
+
+  .clock {
+    font-size: 0.9375rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  @media (width < 1100px) {
+    .cloth {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      grid-template-areas:
+        "g g g g t t"
+        "g g g g l l"
+        "a a a a a a"
+        "a a a a a a"
+        "b b b c c c"
+        "b b b c c c"
+        "d d d f f f"
+        "d d d f f f"
+        "e e e e e e"
+        "e e e e e e";
+    }
+
+    .tools {
+      gap: 0.5rem 0.75rem;
+    }
+  }
+
+  @media (width < 720px) {
+    .cloth {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-auto-rows: auto;
+      grid-template-areas:
+        "g g"
+        "a a"
+        "t l"
+        "b b"
+        "c c"
+        "d d"
+        "e e"
+        "f f";
+    }
+
+    .panel--greeting {
+      gap: 1.25rem;
+    }
+
+    .role {
+      margin-top: 1.5rem;
+    }
+
+    .panel--tools .tools {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

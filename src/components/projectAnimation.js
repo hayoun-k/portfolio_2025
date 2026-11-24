@@ -1,165 +1,108 @@
 import { gsap } from "gsap";
 import { Flip } from "gsap/Flip";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 gsap.registerPlugin(Flip);
-gsap.registerPlugin(ScrollTrigger);
 
-const items = gsap.utils.toArray(".bento-item");
-gsap.set('.bento-item', { autoAlpha: 0, y: 150 });
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+const panels = gsap.utils.toArray(".panel--project");
 
-let activeItem;
-let activeWrapper;
-let activePopup;
-let activePopupGrid;
-let activePopupTxt;
-let activePopupImg;
-let isAnimating = false;
+let active = null;   // { panel, dialog, shot, fade, tl }
+let closing = false;
 
-// Below this width the popup stacks to one column, so its grid must not be tweened.
-const narrowQuery = window.matchMedia('(width < 720px)');
-
-function isOutsidePopup(e) {
-  const rect = activePopup.getBoundingClientRect();
-  return (
-    e.clientX < rect.left || e.clientX > rect.right ||
-    e.clientY < rect.top || e.clientY > rect.bottom
+/* ---------- The one authored moment: seams stitch in, in reading order. ---------- */
+if (!reduceMotion.matches) {
+  gsap.fromTo(
+    ".panel--project .stitch",
+    { clipPath: "inset(0 100% 100% 0)" },
+    {
+      clipPath: "inset(0 0% 0% 0)",
+      duration: 0.7,
+      ease: "expo.out",
+      stagger: 0.06,
+      delay: 0.15,
+      clearProps: "clipPath",
+    },
   );
 }
 
-// Close on the close button or a click outside the popup (the modal backdrop).
-function onDocumentClick(e) {
-  if (!activePopup) return;
-  if (e.target.closest('.closebutton') || isOutsidePopup(e)) {
-    hideDetails();
+/* ---------- Panel → sheet unfold ---------- */
+function fitVars(dialog, target) {
+  return Flip.fit(dialog, target, { scale: true, getVars: true });
+}
+
+function openSheet(panel) {
+  if (active) return;
+  const dialog = panel.querySelector("dialog");
+  const shot = panel.querySelector(".shot");
+  const fade = dialog.querySelectorAll(".sheet-text, .sheet-close");
+  active = { panel, dialog, shot, fade, tl: null };
+
+  dialog.showModal();
+  dialog.querySelector(".sheet-close").focus();
+
+  if (reduceMotion.matches) {
+    active.tl = gsap.fromTo(dialog, { opacity: 0 }, { opacity: 1, duration: 0.15 });
+    return;
   }
+
+  const from = fitVars(dialog, shot);
+  // Opacity only: visibility:hidden would pull focus off the close button.
+  gsap.set(fade, { opacity: 0, y: 12 });
+  active.tl = gsap
+    .timeline()
+    .from(dialog, { ...from, duration: 0.45, ease: "power3.out" })
+    .to(fade, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out", stagger: 0.04 }, "-=0.08");
 }
 
-function hideDetails() {
-  if (!activeItem || isAnimating) return;
-
-  isAnimating = true;
-  document.removeEventListener('click', onDocumentClick);
-
-  const popup = activePopup;
-  const state = Flip.getState(popup);
-  Flip.fit(popup, activeWrapper, {scale: true, fitChild: activePopupImg});
-
-  Flip.from(state, {scale: true, duration: 0.4})
-    .set(popup, {overflow: "hidden", width: "unset", padding: 0}, 0)
-    .set(activePopupImg, {overflow: "hidden", objectFit: "fill"}, 0)
-    .to(activePopupGrid, narrowQuery.matches ? {duration: 0} : {gridTemplateColumns: "1fr 0", gap: 0, duration: 0.4}, 0) //text shrink
-    .to(activePopupTxt, {yPercent: -100, overflow: "hidden", duration: 0.4}, 0)
-    .to(items, {opacity: 1, duration: 0.4}, 0)
-    .set(popup, {visibility: "hidden"})
-    .call(() => {
-      popup.close();
-      isAnimating = false;
-      activeItem = null;
-      activeWrapper = null;
-      activePopup = null;
-      activePopupGrid = null;
-      activePopupTxt = null;
-      activePopupImg = null;
-    });
+function resetSheet(dialog, fade) {
+  gsap.killTweensOf([dialog, ...fade]);
+  gsap.set([dialog, ...fade], { clearProps: "all" });
+  active = null;
+  closing = false;
 }
 
-function showDetails(item) {
-  if (activeItem) return;
-  openItem(item);
+// Closing may interrupt an unfold still in progress.
+function closeSheet() {
+  if (!active || closing) return;
+  const { dialog, shot, fade, tl } = active;
+  closing = true;
+  tl?.kill();
+
+  const finish = () => {
+    dialog.close();
+    resetSheet(dialog, fade);
+  };
+
+  if (reduceMotion.matches) {
+    gsap.to(dialog, { opacity: 0, duration: 0.15, onComplete: finish });
+    return;
+  }
+
+  gsap
+    .timeline({ onComplete: finish })
+    .to(fade, { opacity: 0, duration: 0.12 })
+    .to(dialog, { ...fitVars(dialog, shot), duration: 0.35, ease: "power3.inOut" }, "<0.05")
+    .to(dialog, { opacity: 0, duration: 0.1 }, "-=0.1");
 }
 
-function openItem(item) {
-  if (isAnimating) return;
-  isAnimating = true;
-  
-  const popup = item.querySelector('dialog');
-  const wrapper = item.querySelector('.project-wrapper');
-  const popupGrid = item.querySelector('.popup-wrapper');
-  const popupTxt = item.querySelector('.popup-text');
-  const popupImg = item.querySelector('.popup-img');
-  
-  // Store references globally
-  activePopup = popup;
-  activeWrapper = wrapper;
-  activePopupGrid = popupGrid;
-  activePopupTxt = popupTxt;
-  activePopupImg = popupImg;
-  activeItem = item;
+panels.forEach((panel) => {
+  const dialog = panel.querySelector("dialog");
 
-  Flip.fit(popup, item, {scale: true, fitChild: popupImg});
-  const state = Flip.getState(popup);
+  panel.querySelector(".panel-open").addEventListener("click", () => openSheet(panel));
+  dialog.querySelector(".sheet-close").addEventListener("click", closeSheet);
 
-  popup.showModal();
-
-  gsap.set(popupImg, {
-    clearProps: true,
-  })
-
-  gsap.set(popup, {
-    clearProps: true,
-  });
-  gsap.set(popup, {
-    xPercent: -50, 
-    top: "50%", 
-    yPercent: -50, 
-    visibility: "visible",
-    overflow: "hidden",
-    width: narrowQuery.matches ? "92vw" : "clamp(50%, 75vw, 90%)"
-  })
-
-
-
-  Flip.from(state, {
-    duration: 0.3,
-    ease: "power2.inOut",
-    scale: true,
-    absolute: true,
-    onComplete: () => {
-      gsap.set(popup, {overflow: "auto"});
-      isAnimating = false;
-      // Add document listener after a brief delay
-      setTimeout(() => {
-        document.addEventListener('click', onDocumentClick);
-      }, 100);
-    }
-  }).to(popupTxt, { yPercent: 0, overflow: "hidden"}, 0.2)
-    .to(popupGrid, narrowQuery.matches ? {duration: 0} : { gridTemplateColumns: "2.5fr 1.5fr"}, 0.2);
-
-  gsap.to(items, {opacity: 0.3, duration: 0.1});
-}
-
-// Add click listeners
-items.forEach(item => {
-  item.addEventListener('click', (e) => {
-    // Clicks inside the open popup bubble up here; leave them to onDocumentClick.
-    if (e.target.closest('dialog')) return;
-    e.stopPropagation();
-    showDetails(item);
+  // A click whose target is the dialog itself landed on the backdrop.
+  dialog.addEventListener("click", (e) => {
+    if (e.target === dialog) closeSheet();
   });
 
-  // Escape fires "cancel"; route it through the animated close so state stays in sync.
-  item.querySelector('dialog').addEventListener('cancel', (e) => {
+  // Escape fires "cancel"; route it through the animated close.
+  dialog.addEventListener("cancel", (e) => {
     e.preventDefault();
-    hideDetails();
+    closeSheet();
+  });
+
+  // The browser can still force-close a modal (e.g. a repeated Escape); keep state in sync.
+  dialog.addEventListener("close", () => {
+    if (active?.dialog === dialog) resetSheet(dialog, active.fade);
   });
 });
-
-// ScrollTrigger animation
-const tlTwo = gsap.timeline({
-  scrollTrigger: {
-    trigger: '.bento-container',
-    start: 'top 60%',
-    toggleActions: 'play none none none'
-  }
-});
-
-tlTwo.fromTo('.bento-item',
-  { autoAlpha: 0, y: 150 },
-  { 
-    autoAlpha: 1, 
-    y: 0, 
-    stagger: 0.04, 
-    duration: 0.5,
-    ease: 'power2.out'
-  }
-);

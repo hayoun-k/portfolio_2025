@@ -1,62 +1,70 @@
 ---
-
+const services = ["Technical SEO", "Web design", "Performance Optimization", "Custom CMS"];
 ---
 
-<section class="others">
+<section class="services" id="services" aria-labelledby="services-title">
   <div class="wrapper">
+  <div class="panel services-inner" style="--cloth: var(--soft-white);">
+    <h2 class="services-title" id="services-title">Services</h2>
     <ul class="list">
-      <li class="list-item odd">Technical SEO</li>
-      <li class="list-item even">Web design</li>
-      <li class="list-item odd">Performance Optimization</li>
-      <li class="list-item even">Custom CMS</li>
+      {services.map((service) => <li class="list-item">{service}</li>)}
     </ul>
+  </div>
   </div>
 </section>
 
 <style>
-  .others {
-    padding-block: 144px;
+  .services {
+    margin-top: clamp(4rem, 9vw, 8rem);
   }
 
-  .list:has(.list-item:hover) .list-item:not(:hover) {
-    opacity: 0.2;
+  .services-inner {
+    padding: clamp(24px, 4vw, 56px);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+    gap: 2rem;
+    align-items: start;
+  }
+
+  /* Hemmed like the cloth above. */
+  .services-inner::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -10px;
+    border-bottom: 2px dashed var(--ink);
+    opacity: 0.55;
+  }
+
+  .services-title {
+    font-size: var(--size-title);
+    padding-top: 0.6rem;
   }
 
   .list-item {
-    padding-block: 0.33em;
-    font-family: 'Audiowide', sans-serif;
-    font-size: 3rem;
-    font-style: italic;
-    border-bottom: 1px solid rgba(135, 135, 135, 0.5);
+    padding: 0.35em 0.4em;
+    font-family: var(--font-display);
+    font-size: clamp(1.75rem, 4vw, 3rem);
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+    border-bottom: 3px double color-mix(in oklab, var(--soft-white) 55%, var(--ink));
+    transition: background-color 0.3s var(--ease-out);
   }
 
-  .list-item:nth-child(2n-1) {
-    transform: translateX(-500px);
+  .list-item:first-child {
+    border-top: 3px double color-mix(in oklab, var(--soft-white) 55%, var(--ink));
   }
 
-  .list-item:nth-child(2n) {
-    transform: translateX(500px);
+  .list-item:hover {
+    background-color: var(--wax-yellow);
   }
 
-  @media screen and (width < 900px) {
-    .list-item {
-      font-size: 2.3rem;
+  @media (width < 720px) {
+    .services-inner {
+      grid-template-columns: 1fr;
+      gap: 1rem;
     }
   }
 </style>
-<script>
-  import gsap from "gsap";
-  import { ScrollTrigger } from "gsap/ScrollTrigger";
-  
-  // Register the ScrollTrigger plugin
-  gsap.registerPlugin(ScrollTrigger);
-
-  let tl = gsap.timeline({
-    scrollTrigger: {
-      trigger: '.others',
-    }
-  });
-
-  tl.to('.odd', {x: '0', duration: 1, ease: 'power4.inOut'})
-  .to('.even', {x: '0', duration: 1, ease: 'power4.inOut'}, '=');
-</script>
