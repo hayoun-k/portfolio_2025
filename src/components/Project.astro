@@ -9,6 +9,7 @@ import Sig from '../assets/image/works/email-signature.png';
 import ScoutPic from '../assets/image/works/photo-search-app.jpg';
 import Oreobot from '../assets/image/works/oreobot.png';
 import CafePlaceholder from '../assets/image/works/maple-moss.png'; // TODO: replace with a screenshot of https://maple-moss-test.pages.dev/
+import March1Women from '../assets/image/works/march1womenusa.png';
 
 const workImages = import.meta.glob("../assets/image/works/*.png", { eager: true, import: "default" });
 const workImageList = Object.values(workImages);
@@ -22,9 +23,20 @@ const projects = [
     //   projectTitle: "Network Setup Page", 
     //   projectDescription: "This sleek and minimal HTML project is all about helping users set up their network connections—just like configuring a router! Whether it’s client-based or server-based, users can easily manage their network details like IP addresses, servers, and gateways without any fuss. It’s a no-frills, user-friendly interface that keeps things simple!"
     // },
+    {
+      projectImage: March1Women,
+      projectTitle: "Website Development",
+      projectDescription: "The 3.1 Women's Association in the United States (미주3.1여성동지회) is a nonprofit that honors the women of the Korean independence movement. I designed and built its bilingual Korean and English website from start to finish. I created the visual design, from the warm, archival look to the hero built around a historic handwritten Korean flag, and developed it as a fast, responsive Astro site styled with Tailwind CSS. I set up Sanity as the content management system, so the team can post announcements, press coverage, videos, and history programs themselves without touching code. I also handled hosting and deployment on Cloudflare Pages. The result is a site that is easy for visitors to navigate and easy for the organization to keep up to date.",
+      techStack: [
+        "Astro",
+        "Tailwind CSS",
+        "Sanity",
+        "Cloudflare Pages",
+      ],
+    },
         {
       projectImage: CafePlaceholder,
-      projectTitle: "Maple & Moss Café Demo",
+      projectTitle: "AI powered Chatbot",
       projectDescription: "Maple & Moss is a demo website for a fictional neighborhood café. It shows how a small local business could pair a polished, easy-to-browse website with an AI chatbot. The site covers the café’s menu, hours, location, and atmosphere in a warm, cozy design that works on desktop and mobile. The embedded chatbot answers customer questions in plain language, such as “What’s vegan?”, “Are you open on Sunday?”, or “What goes well with a latte?” It answers from the café’s own menu and details, so visitors get quick, accurate answers without calling or searching through pages. I built it as a proof of concept to explore how conversational AI can improve the customer experience for small businesses. I worked on every layer, from the visual design to how the chatbot behaves.",
       techStack: [
         "Cloudflare Pages & Pages Functions",
@@ -51,11 +63,11 @@ const projects = [
       projectDescription: "This is a custom-built web simulator designed for the Oreo Guild players on MapleStory's GMS Heroic servers (Kronos, Hyperion). It allows users to simulate Starforce enhancements by inputting equipment level, starting star, goal star, and various event settings like Starcatch, Shining StarForce events, Safeguard options, and MVP discounts. The simulator calculates meso consumption, enhancement attempts, item destruction chances, and provides detailed simulation logs, results, and statistical insights. It also features a cost table and success rate table for Starforcing based on user settings, complete with visualized simulation data using Plotly.js."
     },
 
-    {
-      projectImage: Sig, 
-      projectTitle: "Responsive Email Signature", 
-      projectDescription: "Responsive, cross-platform email signature development"
-    },
+    // {
+    //   projectImage: Sig, 
+    //   projectTitle: "Responsive Email Signature", 
+    //   projectDescription: "Responsive, cross-platform email signature development"
+    // },
     {
       projectImage: ScoutPic, 
       projectTitle: "ScoutPicFinder", 
