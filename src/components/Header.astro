@@ -1,19 +1,88 @@
 ---
-
 ---
-<header>
-  <nav class="navbar">
-    <img src="./logo.png" class="logo" />
+<header class="site-header wrapper">
+  <a class="name" href="/">Hayoun K.</a>
+  <nav aria-label="Main">
     <ul class="nav-list">
-      <div class="navlist-left">
-        <li class="nav-link"><a>Home</a></li>
-        <li class="nav-link"><a>About</a></li>
-        <li class="nav-link"><a>Works</a></li>
-        <li class="nav-link"><a>Service</a></li>
-      </div>
-      <div class="navlist-right">
-        <li class="nav-link contact"><a>Contact</a></li>
-      </div>
+      <li class="nav-work"><a href="#work">Work</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a class="nav-contact" href="#contact">Contact</a></li>
     </ul>
   </nav>
 </header>
+
+<style>
+  .site-header {
+    min-height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .name {
+    font-family: var(--font-display);
+    font-size: 1.375rem;
+    font-weight: 600;
+    text-decoration: none;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+
+  .nav-list {
+    display: flex;
+    align-items: center;
+    gap: clamp(0.75rem, 2.5vw, 2rem);
+  }
+
+  .nav-list a {
+    font-size: 1rem;
+    font-weight: 600;
+    text-decoration: none;
+    padding-block: 0.25rem;
+    background-image: linear-gradient(var(--wax-yellow), var(--wax-yellow));
+    background-size: 100% 0;
+    background-position: 0 85%;
+    background-repeat: no-repeat;
+    transition: background-size 0.25s var(--ease-out);
+  }
+
+  .nav-list a:hover {
+    background-size: 100% 40%;
+  }
+
+  .nav-list .nav-contact {
+    padding: 0.45rem 1rem;
+    border: var(--seam-width) solid var(--ink);
+    background-image: none;
+    transition: background-color 0.25s var(--ease-out);
+  }
+
+  .nav-list .nav-contact:hover {
+    background-color: var(--wax-yellow);
+  }
+
+  @media (width < 420px) {
+    .name {
+      font-size: 1.125rem;
+    }
+
+    .nav-list a {
+      font-size: 0.9375rem;
+    }
+
+    .nav-list {
+      gap: 0.75rem;
+    }
+
+    .nav-list .nav-contact {
+      padding: 0.35rem 0.7rem;
+    }
+
+    /* The work starts right under the header on a phone, so its link gives way first. */
+    .nav-work {
+      display: none;
+    }
+  }
+</style>

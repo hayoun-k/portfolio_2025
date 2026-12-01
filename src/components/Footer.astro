@@ -1,0 +1,177 @@
+---
+import { Icon } from "astro-icon/components";
+import { EMAIL, GITHUB, LINKEDIN } from "../data/contact.js";
+
+const year = new Date().getFullYear();
+// Split at "@" so a narrow screen breaks the address there, never mid-domain.
+const [emailUser, emailDomain] = EMAIL.split("@");
+// The profile handle is the last segment of its URL, so each link panel names where it goes.
+const handle = (url) => (url ? new URL(url).pathname.split("/").filter(Boolean).pop() : "");
+---
+
+<footer class="wrapper footer">
+  <section class="contact" id="contact" aria-labelledby="contact-title">
+    <div class="panel contact-main" style="--cloth: var(--skyway);">
+      <span class="stitch" aria-hidden="true"></span>
+      <div class="contact-intro">
+        <h2 class="contact-title" id="contact-title">Contact</h2>
+        <p class="invite">Hiring, or need a website? Email me.</p>
+      </div>
+      <a class="email" href={`mailto:${EMAIL}`}>{emailUser}<wbr />@{emailDomain}</a>
+    </div>
+    {GITHUB && (
+      <a class="panel contact-link" href={GITHUB} style="--cloth: var(--morning-mist);" rel="me">
+        <span class="stitch" aria-hidden="true"></span>
+        <Icon name="mdi:github" aria-hidden="true" />
+        <span class="contact-link-text">
+          <span class="contact-link-name">GitHub</span>
+          <span class="contact-handle">{handle(GITHUB)}</span>
+        </span>
+      </a>
+    )}
+    {LINKEDIN && (
+      <a class="panel contact-link" href={LINKEDIN} style="--cloth: var(--lilac);" rel="me">
+        <span class="stitch" aria-hidden="true"></span>
+        <Icon name="mdi:linkedin" aria-hidden="true" />
+        <span class="contact-link-text">
+          <span class="contact-link-name">LinkedIn</span>
+          <span class="contact-handle">{handle(LINKEDIN)}</span>
+        </span>
+      </a>
+    )}
+  </section>
+
+  <p class="signoff">
+    <Icon name="mdi:map-marker-radius-outline" aria-hidden="true" class="signoff-pin" />
+    © {year} Hayoun K. · Los Angeles
+  </p>
+</footer>
+
+<style>
+  .footer {
+    padding-block: 0 2.5rem;
+  }
+
+  /* Contact is the last course of the one cloth, so the hem runs under it. */
+  .contact {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) repeat(auto-fit, minmax(160px, 1fr));
+  }
+
+  .contact::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -10px;
+    border-bottom: 2px dashed var(--ink);
+    opacity: 0.55;
+  }
+
+  .contact-main {
+    padding: clamp(20px, 3vw, 44px);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 2rem;
+  }
+
+  .contact-title {
+    font-size: var(--size-title);
+  }
+
+  .contact-intro {
+    display: grid;
+    gap: 0.4rem;
+  }
+
+  .invite {
+    font-size: var(--size-lead);
+    line-height: 1.35;
+  }
+
+  .email {
+    width: fit-content;
+    font-family: var(--font-display);
+    font-size: clamp(1.75rem, 4.5vw, 3.75rem);
+    font-weight: 600;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    overflow-wrap: break-word;
+    text-decoration-thickness: 2px;
+    transition: background-color 0.3s var(--ease-out);
+  }
+
+  .email:hover {
+    background-color: var(--wax-yellow);
+  }
+
+  .contact-link {
+    padding: clamp(16px, 2vw, 28px);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.3s var(--ease-out);
+  }
+
+  .contact-link :global(svg) {
+    width: 1.75rem;
+    height: 1.75rem;
+  }
+
+  .contact-link-text {
+    display: grid;
+    gap: 0.15rem;
+  }
+
+  .contact-link-name {
+    font-family: var(--font-display);
+    font-size: 1.375rem;
+  }
+
+  .contact-handle {
+    font-size: 0.9375rem;
+    font-weight: 400;
+  }
+
+  .contact-link:hover {
+    background-color: color-mix(in oklab, var(--cloth) 62%, var(--wax-yellow));
+  }
+
+  .contact-link:focus-visible {
+    outline-offset: -8px;
+  }
+
+  .signoff {
+    margin-top: 2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.9375rem;
+    color: var(--ink-soft);
+  }
+
+  .signoff :global(.signoff-pin) {
+    width: 1.1rem;
+    height: 1.1rem;
+    padding: 2px;
+    background-color: var(--icy-pink);
+    color: var(--ink);
+  }
+
+  @media (width < 720px) {
+    .contact {
+      grid-template-columns: 1fr;
+    }
+
+    .contact-link {
+      flex-direction: row;
+      align-items: center;
+      justify-content: flex-start;
+    }
+  }
+</style>

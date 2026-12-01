@@ -1,0 +1,435 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-30T00:00:00Z",
+  "title": "Design System: Hayoun K. Portfolio",
+  "extensions": {
+    "colorMeta": {
+      "soft-white": {
+        "role": "neutral",
+        "displayName": "Soft White",
+        "canonical": "oklch(98.5% 0.003 106)",
+        "share": "~50%",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#262626",
+          "#454544",
+          "#666665",
+          "#898987",
+          "#aeaeac",
+          "#d1d1d0",
+          "#eeeeed"
+        ]
+      },
+      "morning-mist": {
+        "role": "secondary",
+        "displayName": "Morning Mist",
+        "canonical": "oklch(89% 0.018 179)",
+        "share": "~15%",
+        "tonalRamp": [
+          "#090c0b",
+          "#232826",
+          "#3f4745",
+          "#5e6966",
+          "#7e8d89",
+          "#a4b1ae",
+          "#c9d4d1",
+          "#e8f1ee"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "oklch(30.1% 0.021 266)",
+        "share": "~12%",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#24262b",
+          "#42454c",
+          "#626670",
+          "#838996",
+          "#a9aeba",
+          "#ccd1db",
+          "#ebeef6"
+        ]
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "Ink Soft",
+        "canonical": "color-mix(in oklab, #292e39 92%, #fafaf8)",
+        "approxHex": "#323741",
+        "purpose": "Footer sign-off only."
+      },
+      "skyway": {
+        "role": "primary",
+        "displayName": "Skyway",
+        "canonical": "oklch(79.5% 0.035 254)",
+        "share": "~10%",
+        "tonalRamp": [
+          "#090b0f",
+          "#22272e",
+          "#3d4650",
+          "#5b6776",
+          "#7b8b9e",
+          "#a1afc1",
+          "#c7d2e1",
+          "#e6f0fb"
+        ]
+      },
+      "lilac": {
+        "role": "secondary",
+        "displayName": "Lilac",
+        "canonical": "oklch(77.8% 0.047 304)",
+        "share": "~6%",
+        "tonalRamp": [
+          "#0c0a0f",
+          "#28242e",
+          "#484152",
+          "#6a6178",
+          "#8f83a0",
+          "#b3a8c3",
+          "#d5cce3",
+          "#f2ebfd"
+        ],
+        "purpose": "Personal and community projects, LinkedIn, and the About chip only."
+      },
+      "icy-pink": {
+        "role": "tertiary",
+        "displayName": "Icy Pink",
+        "canonical": "oklch(90.2% 0.045 8)",
+        "share": "~4%",
+        "tonalRamp": [
+          "#0f090a",
+          "#2f2325",
+          "#523f42",
+          "#795e62",
+          "#a27e84",
+          "#c5a4a9",
+          "#e4c9cd",
+          "#fee8eb"
+        ],
+        "purpose": "The place pin in the greeting's foot and the footer pin only."
+      },
+      "wax-yellow": {
+        "role": "tertiary",
+        "displayName": "Wax Yellow",
+        "canonical": "oklch(92.3% 0.077 105)",
+        "share": "~3%, state only",
+        "tonalRamp": [
+          "#0c0c04",
+          "#292714",
+          "#494628",
+          "#6b683e",
+          "#908c55",
+          "#b4b180",
+          "#d6d3ac",
+          "#f2f1d1"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The greeting only."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "The contact email."
+      },
+      "service": {
+        "displayName": "Service",
+        "purpose": "The name in each service panel."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Section titles (About, Services, Contact), sheet titles, project panel titles (fluid down to 1.25rem)."
+      },
+      "name": {
+        "displayName": "Name",
+        "purpose": "Header site name and profile contact links; site name 1.125rem under 420px."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "The line under the greeting (max 22ch) and About's first paragraph."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Default reading text, About paragraphs (max 62ch), service descriptions; proof links at 600."
+      },
+      "sheet-body": {
+        "displayName": "Sheet body",
+        "purpose": "Sheet description, max 62ch; 1rem under 720px."
+      },
+      "nav": {
+        "displayName": "Nav",
+        "purpose": "Header links and contact button; 0.9375rem under 420px."
+      },
+      "meta": {
+        "displayName": "Meta",
+        "purpose": "Project and sheet meta, the greeting's place line and tools list, footer sign-off."
+      },
+      "knot": {
+        "displayName": "Knot",
+        "purpose": "Tech knots in a sheet and pending badges."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Uppercase category labels and the role line; always beside the content they describe."
+      }
+    },
+    "seams": [
+      {
+        "name": "panel-seam",
+        "value": "2px solid color-mix(in oklab, var(--cloth) 78%, var(--ink))",
+        "purpose": "Every panel border; doubles where panels meet."
+      },
+      {
+        "name": "panel-seam-hover",
+        "value": "2px solid color-mix(in oklab, var(--cloth) 55%, var(--ink))",
+        "purpose": "Project panel seam on hover/focus."
+      },
+      {
+        "name": "inner-stitch",
+        "value": "1px dashed color-mix(in oklab, var(--ink) 30%, transparent); inset 7px",
+        "purpose": "Inside every panel except the greeting; sewn in by the needle as each panel lands."
+      },
+      {
+        "name": "hem",
+        "value": "2px dashed var(--ink); opacity 0.55; 10px below the cloth",
+        "purpose": "One stitch under the Contact row, the end of the single page-long cloth."
+      },
+      {
+        "name": "double-rule-greeting",
+        "value": "3px double color-mix(in oklab, var(--soft-white) 55%, var(--ink))",
+        "purpose": "Sets off the greeting's foot band (role, place, tools)."
+      },
+      {
+        "name": "double-rule-sheet",
+        "value": "3px double color-mix(in oklab, var(--morning-mist) 50%, var(--ink))",
+        "purpose": "Above a sheet's tech stack."
+      },
+      {
+        "name": "knot-seam",
+        "value": "1px solid color-mix(in oklab, var(--skyway) 70%, var(--ink))",
+        "purpose": "Border of each square tech knot."
+      }
+    ],
+    "textures": [
+      {
+        "name": "ramie-weave",
+        "value": "SVG feTurbulence fractalNoise baseFrequency 0.9 0.08, Ink-tinted; per-panel ::before, inset 0, mix-blend-mode multiply, opacity 0.14",
+        "purpose": "Woven into every panel; screenshots sit above it. The sheet uses it as its background-image."
+      }
+    ],
+    "shadows": [
+      {
+        "name": "sheet-lift",
+        "value": "0 24px 60px -20px rgb(41 46 57 / 0.35)",
+        "purpose": "The open project sheet only."
+      },
+      {
+        "name": "sheet-backdrop",
+        "value": "rgb(41 46 57 / 0.4)",
+        "purpose": "Dialog backdrop behind the sheet."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "All CSS state transitions (0.2 to 0.35s; screenshot zoom 0.6s)."
+      },
+      {
+        "name": "stitch-in",
+        "value": "SVG thread traced clockwise from the top-left corner, 6px stitch pitch revealed a stitch at a time, 4px square Ink needle leading; ~1300px/s clamped 0.9-1.8s, power1.inOut; starts 0.32s into its own panel's drop; needle lifts 6px and fades 0.25s",
+        "purpose": "Every panel but the greeting is sewn on its own clock as it lands, independent of the others."
+      },
+      {
+        "name": "sew-in",
+        "value": "from y -min(160px, max(80px, 18vh)), x up to +/-180px outward and rotation up to +/-3deg (by distance from the centre line), scale 1.06 and the sheet lift shadow, to flat; 1.05s expo.out; opacity in 0.18s; stagger min(0.08s, 0.6s / batch); first view after 0.5s with main clipped under the nav, the rest by ScrollTrigger.batch at top 92%",
+        "purpose": "Every panel but the greeting is sewn in around it, moving down and toward the centre."
+      },
+      {
+        "name": "greeting-type-in",
+        "value": "letters pre-laid out and hidden, revealed every 0.08s after 0.4s on a Wax Yellow highlight with an Ink caret on the newest letter; highlight fades 0.6s on completion, caret blinks 3 times then rests hidden",
+        "purpose": "Second load moment; a visually hidden copy serves screen readers."
+      },
+      {
+        "name": "unfold-open",
+        "value": "GSAP Flip.fit from panel screenshot, 0.45s power3.out; text fades up 12px, 0.3s power2.out, stagger 0.04s",
+        "purpose": "Panel unfolds into the sheet."
+      },
+      {
+        "name": "unfold-close",
+        "value": "text fade 0.12s; Flip.fit back to screenshot 0.35s power3.inOut; final 0.1s opacity",
+        "purpose": "Sheet folds back into its panel; interruptible."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "opacity 0.15s; panels fade in place (0.35s, no movement); no stitch-in; no type-in (greeting shows in full); scroll-behavior auto",
+        "purpose": "prefers-reduced-motion path."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "narrow",
+        "value": "420px",
+        "purpose": "Header tightens; the Work link hides."
+      },
+      {
+        "name": "mobile",
+        "value": "720px",
+        "purpose": "Cloth to 2 columns with auto rows, services and About to one column, sheet to one column, contact stacks."
+      },
+      {
+        "name": "tablet",
+        "value": "1100px",
+        "purpose": "Work cloth and services cloth to 6 columns; greeting takes a full-width course; services heading becomes an auto-height strip over a 2x2 grid."
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Project Panel",
+      "kind": "card",
+      "refersTo": "panel-project-client",
+      "description": "Signature cloth piece: seam from its own cloth, woven texture, dashed inner stitch, screenshot absolutely positioned in its mat above the weave so it never stretches a course, Hahmlet title and Ink meta; hover lets Wax light through.",
+      "html": "<article class=\"ds-panel\" style=\"--cloth: var(--skyway, #adbed3)\"><span class=\"ds-stitch\"></span><div class=\"ds-shot\"></div><div><h3 class=\"ds-panel-title\">Website Development</h3><p class=\"ds-meta\"><span class=\"ds-label\">Client</span><span>Nonprofit, bilingual site</span></p></div><button class=\"ds-panel-open\" aria-label=\"Open project\"></button></article>",
+      "css": ".ds-panel { position: relative; width: 320px; height: 240px; padding: 18px; display: flex; flex-direction: column; gap: 0.75rem; background-color: var(--cloth); border: 2px solid color-mix(in oklab, var(--cloth) 78%, #292e39); color: #292e39; font-family: Manrope, system-ui, sans-serif; transition: background-color 0.35s cubic-bezier(0.16,1,0.3,1), border-color 0.35s cubic-bezier(0.16,1,0.3,1); } .ds-panel::before { content: \"\"; position: absolute; inset: 0; background-image: var(--weave, none); mix-blend-mode: multiply; opacity: 0.14; pointer-events: none; } .ds-shot { position: relative; } .ds-stitch { position: absolute; inset: 7px; border: 1px dashed color-mix(in oklab, #292e39 30%, transparent); pointer-events: none; } .ds-shot { flex: 1; overflow: hidden; background: #fafaf8; border: 1px solid color-mix(in oklab, var(--cloth) 60%, #292e39); } .ds-panel-title { margin: 0; font-family: Hahmlet, Georgia, serif; font-weight: 600; font-size: 1.25rem; line-height: 1.1; letter-spacing: -0.01em; } .ds-meta { margin: 0.2rem 0 0; display: flex; gap: 0.6rem; font-size: 0.9375rem; color: #292e39; } .ds-label { font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #292e39; } .ds-panel-open { position: absolute; inset: 0; border: 0; background: none; cursor: pointer; } .ds-panel-open:focus-visible { outline: 2px solid #292e39; outline-offset: -8px; } .ds-panel:has(.ds-panel-open:hover), .ds-panel:has(.ds-panel-open:focus-visible) { background-color: color-mix(in oklab, var(--cloth) 62%, #ede9ad); border-color: color-mix(in oklab, var(--cloth) 55%, #292e39); }"
+    },
+    {
+      "name": "Greeting Panel",
+      "kind": "card",
+      "refersTo": "panel-greeting",
+      "description": "Undyed Soft White panel: display greeting, lead, and a foot band under a double rule with the role label, the Icy Pink Los Angeles pin and live time on one line, and six tools in a 3-column grid.",
+      "html": "<div class=\"ds-greet\"><h1 class=\"ds-display\">Hello I'm Hayoun</h1><p class=\"ds-lead\">I like to bring ideas into web.</p><div class=\"ds-foot\"><p class=\"ds-role\"><span class=\"ds-label\">Frontend web developer</span><span class=\"ds-place\"><span class=\"ds-pin\"><svg viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z\"/></svg></span>Los Angeles <span class=\"ds-clock\">9:41 AM</span></span></p><ul class=\"ds-tools\"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>React</li><li>Astro</li><li>Tailwind</li></ul></div></div>",
+      "css": ".ds-greet { width: 460px; min-height: 380px; padding: 32px; display: flex; flex-direction: column; gap: 1rem; background: #fafaf8; border: 2px solid color-mix(in oklab, #fafaf8 78%, #292e39); color: #292e39; font-family: Manrope, system-ui, sans-serif; } .ds-display { margin: 0; font-family: Hahmlet, Georgia, serif; font-weight: 600; font-size: 3.5rem; line-height: 1; letter-spacing: -0.025em; } .ds-display ::selection, .ds-display::selection { background: #ede9ad; } .ds-lead { margin: 0; max-width: 22ch; font-size: 1.375rem; line-height: 1.35; } .ds-foot { margin-top: auto; padding-top: 1rem; display: grid; gap: 0.75rem; border-top: 3px double color-mix(in oklab, #fafaf8 55%, #292e39); } .ds-role { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.25rem 1rem; } .ds-label { font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; } .ds-place { display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.9375rem; font-weight: 600; } .ds-pin { display: grid; place-items: center; width: 1.1rem; height: 1.1rem; background: #fbd3d9; } .ds-clock { font-weight: 400; font-variant-numeric: tabular-nums; } .ds-tools { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, max-content); gap: 0.5rem 1.5rem; font-size: 0.9375rem; line-height: 1.2; }"
+    },
+    {
+      "name": "Contact Button",
+      "kind": "button",
+      "refersTo": "button-contact",
+      "description": "The one bordered nav control: square 2px Ink outline, Wax Yellow fill on hover.",
+      "html": "<a class=\"ds-btn-contact\" href=\"#contact\">Contact</a>",
+      "css": ".ds-btn-contact { display: inline-block; padding: 0.45rem 1rem; border: 2px solid #292e39; border-radius: 0; color: #292e39; font-family: Manrope, system-ui, sans-serif; font-weight: 600; font-size: 1rem; text-decoration: none; transition: background-color 0.25s cubic-bezier(0.16,1,0.3,1); } .ds-btn-contact:hover { background-color: #ede9ad; } .ds-btn-contact:focus-visible { outline: 2px solid #292e39; outline-offset: 3px; }"
+    },
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "refersTo": "button-contact",
+      "description": "Hahmlet name left; Manrope links in the order Work, About, Services, Contact with a Wax Yellow band rising from the baseline on hover; Work hides under 420px.",
+      "html": "<header class=\"ds-nav\"><a class=\"ds-name\" href=\"/\">Hayoun K.</a><nav><a class=\"ds-link\" href=\"#work\">Work</a><a class=\"ds-link\" href=\"#about\">About</a><a class=\"ds-link\" href=\"#services\">Services</a><a class=\"ds-link ds-contact\" href=\"#contact\">Contact</a></nav></header>",
+      "css": ".ds-nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 1rem; color: #292e39; background: #fafaf8; padding: 0 16px; } .ds-nav nav { display: flex; align-items: center; gap: 1.5rem; } .ds-name { font-family: Hahmlet, Georgia, serif; font-weight: 600; font-size: 1.375rem; letter-spacing: -0.01em; text-decoration: none; color: inherit; } .ds-link { font-family: Manrope, system-ui, sans-serif; font-weight: 600; font-size: 1rem; text-decoration: none; color: inherit; padding-block: 0.25rem; background-image: linear-gradient(#ede9ad, #ede9ad); background-size: 100% 0; background-position: 0 85%; background-repeat: no-repeat; transition: background-size 0.25s cubic-bezier(0.16,1,0.3,1); } .ds-link:hover { background-size: 100% 40%; } .ds-link:focus-visible { outline: 2px solid #292e39; outline-offset: 3px; } .ds-contact { padding: 0.45rem 1rem; border: 2px solid #292e39; background-image: none; transition: background-color 0.25s cubic-bezier(0.16,1,0.3,1); } .ds-contact:hover { background-color: #ede9ad; }"
+    },
+    {
+      "name": "Tech Knot",
+      "kind": "chip",
+      "refersTo": "chip-tech",
+      "description": "Square Skyway knot listing a technology inside a project sheet, with a 1px seam pulled toward Ink.",
+      "html": "<ul class=\"ds-knots\"><li class=\"ds-knot\">Astro</li><li class=\"ds-knot\">Sanity</li><li class=\"ds-knot\">Cloudflare Pages</li></ul>",
+      "css": ".ds-knots { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; } .ds-knot { padding: 0.3rem 0.8rem; border: 1px solid color-mix(in oklab, #adbed3 70%, #292e39); border-radius: 0; background-color: #adbed3; color: #292e39; font-family: Manrope, system-ui, sans-serif; font-size: 0.875rem; font-weight: 600; }"
+    },
+    {
+      "name": "Project Sheet",
+      "kind": "custom",
+      "refersTo": "sheet",
+      "description": "The unfolded dialog: square, Mist seam, Soft White with weave, the only lifted object.",
+      "html": "<div class=\"ds-sheet\"><button class=\"ds-close\" aria-label=\"Close\"><svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z\"/></svg></button><div class=\"ds-well\"></div><div><h3 class=\"ds-sheet-title\">Website Development</h3><p class=\"ds-sheet-body\">Designed and built a bilingual site with a CMS the team edits themselves.</p></div></div>",
+      "css": ".ds-sheet { position: relative; width: 560px; padding: 1.5rem; display: grid; grid-template-columns: 1.6fr 1fr; gap: 1.5rem; background: #fafaf8; border: 2px solid color-mix(in oklab, #cfdfdb 60%, #292e39); box-shadow: 0 24px 60px -20px rgb(41 46 57 / 0.35); color: #292e39; font-family: Manrope, system-ui, sans-serif; } .ds-well { min-height: 180px; background: #cfdfdb; border: 1px solid color-mix(in oklab, #cfdfdb 50%, #292e39); } .ds-close { position: absolute; top: 0.5rem; right: 0.5rem; width: 44px; height: 44px; display: grid; place-items: center; border: 0; background: none; color: #292e39; cursor: pointer; transition: background-color 0.2s cubic-bezier(0.16,1,0.3,1); } .ds-close:hover { background: #ede9ad; } .ds-close:focus-visible { outline: 2px solid #292e39; outline-offset: 3px; } .ds-sheet-title { margin: 1.5rem 0 0; font-family: Hahmlet, Georgia, serif; font-weight: 600; font-size: 1.5rem; line-height: 1.1; } .ds-sheet-body { margin: 1rem 0 0; font-size: 1rem; line-height: 1.65; }"
+    },
+    {
+      "name": "About Panel",
+      "kind": "card",
+      "refersTo": "panel-about",
+      "description": "One undyed Soft White panel, heading and text split 5:7; Hahmlet title with a square Lilac wave chip; text at max 62ch with the first paragraph at lead size.",
+      "html": "<div class=\"ds-about\"><h2 class=\"ds-about-title\"><span class=\"ds-chip\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" aria-hidden=\"true\"><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" d=\"M8 13V6.5a1.5 1.5 0 0 1 3 0V11m0-5.5a1.5 1.5 0 0 1 3 0V11m0-4a1.5 1.5 0 0 1 3 0v6.5a6.5 6.5 0 0 1-11.6 4L3.6 14a1.5 1.5 0 0 1 2.3-1.9L8 14M18 3.5c1 .6 1.7 1.5 2 2.5\"/></svg></span>About</h2><div class=\"ds-about-body\"><p>I design your site and build it myself, so what you approve is exactly what ships.</p><p>I also set it up so your team can update it on their own.</p></div></div>",
+      "css": ".ds-about { padding: 40px; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 1.25rem 2rem; align-items: start; background: #fafaf8; border: 2px solid color-mix(in oklab, #fafaf8 78%, #292e39); color: #292e39; font-family: Manrope, system-ui, sans-serif; } .ds-about-title { margin: 0; display: flex; align-items: center; gap: 0.6rem; font-family: Hahmlet, Georgia, serif; font-weight: 600; font-size: 1.75rem; line-height: 1.1; } .ds-chip { display: grid; place-items: center; width: 1.75rem; height: 1.75rem; padding: 4px; background: #bdb0d0; box-sizing: border-box; } .ds-about-body { max-width: 62ch; display: grid; gap: 1rem; } .ds-about-body p { margin: 0; font-size: 1.125rem; line-height: 1.65; } .ds-about-body p:first-child { font-size: 1.375rem; line-height: 1.45; }"
+    },
+    {
+      "name": "Services Cloth",
+      "kind": "custom",
+      "refersTo": "service-panel-mist",
+      "description": "Services courses of the one cloth: a narrow Lilac heading tab with a sticky title, service panels alternating Mist and Soft White with a dashed inner stitch, Hahmlet names, a one-line description, a proof link at the foot with a Wax band and arrow nudge; no panel glow; no hem of its own.",
+      "html": "<div class=\"ds-svc\"><div class=\"ds-svc-head\"><h2 class=\"ds-svc-title\">Services</h2></div><div class=\"ds-svc-panel\" style=\"--cloth: #cfdfdb\"><span class=\"ds-svc-stitch\"></span><h3 class=\"ds-svc-name\">Performance</h3><p class=\"ds-svc-line\">Fast, lightweight pages served from the edge.</p><a class=\"ds-proof\" href=\"#\"><span>See Maple &amp; Moss</span><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11H4z\"/></svg></a></div><div class=\"ds-svc-panel\" style=\"--cloth: #fafaf8\"><span class=\"ds-svc-stitch\"></span><h3 class=\"ds-svc-name\">Custom CMS</h3><p class=\"ds-svc-line\">A CMS your team can update themselves.</p><a class=\"ds-proof\" href=\"#\"><span>See the Sanity build</span><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11H4z\"/></svg></a></div></div>",
+      "css": ".ds-svc { position: relative; width: 720px; display: grid; grid-template-columns: 3fr 5fr 4fr; grid-auto-rows: minmax(220px, auto); margin-bottom: 1.5rem; color: #292e39; font-family: Manrope, system-ui, sans-serif; } .ds-svc::after { content: \"\"; position: absolute; left: 0; right: 0; bottom: -10px; border-bottom: 2px dashed #292e39; opacity: 0.55; } .ds-svc-head { padding: 28px; background: #fafaf8; border: 2px solid color-mix(in oklab, #fafaf8 78%, #292e39); } .ds-svc-title { margin: 0; font-family: Hahmlet, Georgia, serif; font-weight: 600; font-size: 1.75rem; line-height: 1.1; } .ds-svc-panel { position: relative; min-width: 0; padding: 28px; display: flex; flex-direction: column; gap: 0.6rem; background: var(--cloth); border: 2px solid color-mix(in oklab, var(--cloth) 78%, #292e39); } .ds-svc-stitch { position: absolute; inset: 7px; border: 1px dashed color-mix(in oklab, #292e39 30%, transparent); pointer-events: none; } .ds-svc-name { margin: 0; font-family: Hahmlet, Georgia, serif; font-weight: 600; font-size: 2rem; line-height: 1.1; letter-spacing: -0.015em; } .ds-svc-line { margin: 0; max-width: 44ch; font-size: 1rem; line-height: 1.6; } .ds-proof { margin-top: auto; padding-top: 0.5rem; align-self: flex-start; color: inherit; font-size: 1rem; font-weight: 600; text-decoration: none; background-image: linear-gradient(#ede9ad, #ede9ad); background-size: 100% 0; background-position: 0 85%; background-repeat: no-repeat; transition: background-size 0.25s cubic-bezier(0.16,1,0.3,1); } .ds-proof span { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; } .ds-proof svg { display: inline-block; width: 1.1em; height: 1.1em; margin-left: 0.3em; vertical-align: -0.15em; transition: transform 0.25s cubic-bezier(0.16,1,0.3,1); } .ds-proof:hover { background-size: 100% 40%; } .ds-proof:hover svg { transform: translateX(3px); } .ds-proof:focus-visible { outline: 2px solid #292e39; outline-offset: 3px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Jogakbo",
+    "overview": "The page is a single Korean patchwork wrapping cloth hung in morning light. Every panel is a cut of cloth carrying real content: the greeting (with the tools and the time in Los Angeles stitched into its foot), a project, a service. Panels are square-cut and fitted edge to edge on one grid, and their borders are each panel's own hue pulled toward Ink, so wherever two panels meet the borders double into a darker seam, the way kkiugi seams read on a real bojagi. Nothing floats above the cloth except the one sheet a panel unfolds into.\n\nThe palette is pale and dyed rather than bright: a Soft White ground, Morning Mist, Skyway, Lilac and Icy Pink panels, with Ink for all type and structure. Wax Yellow is not a panel color; it is light coming through the fabric, and it appears only on hover, selection and the greeting's passing type-in highlight. A static ramie weave is woven into each panel itself, while screenshots sit above it untouched. The type pairs Hahmlet, a Korean-designed serif, for names and titles with Manrope for reading. The world is light only.\n\nDensity is moderate: the work cloth fills the first viewport so the work is visible at once, and the rest of the page keeps sewing the same cloth below it with no gaps between sections: an undyed About tab beside an Icy Pink text cut, a Lilac Services tab beside a 2 x 2 of services, then the contact row, with one hem at the very end. Section headings live in narrow two-column tabs, and every course below the work cloth is only as tall as its content.",
+    "keyCharacteristics": [
+      "One continuous patchwork grid; panels share seams rather than sitting apart with gaps.",
+      "Seams are 2px, mixed from the panel's own color toward Ink; adjacent seams double.",
+      "Square corners everywhere, with no exceptions.",
+      "Color carries meaning (project category), always paired with a text label.",
+      "Wax Yellow is light, never fill: hover glows, selection, and nothing else.",
+      "Motion is sparse and authored: the cloth sewn in around the greeting on load (each cut dropping in toward the centre, its stitch drawing as it lands), a typed greeting, a hover glow, one unfold."
+    ],
+    "rules": [
+      {
+        "name": "The Light-Through Rule",
+        "body": "Wax Yellow never fills a panel at rest. It only appears as a response (hover, focus glow, selection, the greeting's passing type-in highlight), and on panels it is mixed into the panel's own cloth, not laid over it.",
+        "section": "colors"
+      },
+      {
+        "name": "The Glow-Means-Click Rule",
+        "body": "Only a panel that is itself a control takes the light-through hover. Static panels (greeting, About, the services heading and service panels) never glow; inside them, only the links answer.",
+        "section": "colors"
+      },
+      {
+        "name": "The Seam-From-Cloth Rule",
+        "body": "A panel's border is never a fixed gray or black. It is `color-mix(in oklab, <panel cloth> 78%, Ink)` at 2px, so every seam belongs to its panel, and shared edges darken naturally by doubling.",
+        "section": "colors"
+      },
+      {
+        "name": "The Label-Travels-With-Color Rule",
+        "body": "Category color (Skyway client, Mist demo/build, Lilac personal/community) is always accompanied by the category label in text. Color is never the only signal.",
+        "section": "colors"
+      },
+      {
+        "name": "The Ink-Only Type Rule",
+        "body": "All type is Ink; Ink Soft is reserved for the footer sign-off. No colored text, no type in the panel hues.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two-Voice Rule",
+        "body": "Hahmlet names, Manrope explains. Headings h1 to h4 are Hahmlet 600, line-height 1.1, balanced wrap; nothing else in the system uses a third family.",
+        "section": "typography"
+      },
+      {
+        "name": "The Labels-Sit-With-Content Rule",
+        "body": "The uppercase label marks a fact about the content it sits beside (a category, a status, a role). It never floats above a heading as a decorative tag.",
+        "section": "typography"
+      },
+      {
+        "name": "The No-Gap Rule",
+        "body": "Panels in a cloth touch. Separation comes from seams and hue changes, never from gaps or whitespace between cards.",
+        "section": "layout"
+      },
+      {
+        "name": "The One-Lift Rule",
+        "body": "Only an opened sheet leaves the plane of the cloth. Hover never lifts or shadows a panel; it lets light through instead.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** build new content as a panel in the cloth: square, 2px seam mixed from its own cloth toward Ink, touching its neighbors.",
+      "**Do** pick a panel's cloth by role: Soft White for undyed content panels (greeting, About, the services heading), Skyway for client work and contact, Morning Mist for demos, supporting links and alternate service panels, Lilac for personal and community work and the About chip only, Icy Pink only for small place details.",
+      "**Do** pair every category color with its text label.",
+      "**Do** answer hover on a panel that is a control with light: mix Wax Yellow into the existing cloth (62/38) rather than lifting, shadowing or recoloring.",
+      "**Do** set names and titles in Hahmlet 600 and everything read in Manrope, all in Ink, meta lines included.",
+      "**Do** keep Soft White the dominant surface, roughly half of any view.",
+      "**Do** provide a reduced-motion path (opacity only, or the final state) for any new motion."
+    ],
+    "donts": [
+      "**Don't** use Wax Yellow as a resting fill or panel color.",
+      "**Don't** round corners on anything; radius is 0 throughout, chips included.",
+      "**Don't** put gaps between panels in a cloth or float them as separate cards.",
+      "**Don't** add empty decorative panels; every cut carries content.",
+      "**Don't** add drop shadows to panels; the sheet is the only lifted object.",
+      "**Don't** lay a texture over screenshots or the viewport; the weave lives inside the panels.",
+      "**Don't** use gray or black seams; seams always derive from the panel's cloth.",
+      "**Don't** set type in panel hues or add a dark theme; the world is light only.",
+      "**Don't** add load animations beyond the sew-in (with its stitch-in) and the greeting type-in."
+    ]
+  }
+}

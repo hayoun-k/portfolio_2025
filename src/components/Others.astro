@@ -1,62 +1,210 @@
 ---
+import { Icon } from "astro-icon/components";
 
+// Each service says what a client gets, and points at the project that proves it.
+// Each service is its own cut of cloth. Their cloths are set in CSS, so the checker can
+// change with the layout and no two neighbors ever share a hue.
+const services = [
+  {
+    area: "s1",
+    name: "Technical SEO",
+    line: "Clean markup, metadata and sitemaps, so search engines can find and read your site.",
+  },
+  {
+    area: "s2",
+    name: "Web design",
+    line: "A design made for your business and built by the same hands, from first sketch to launch.",
+    proof: { id: "march1", label: "See the 3.1 Women's Association site" },
+  },
+  {
+    area: "s3",
+    name: "Performance Optimization",
+    line: "Fast, lightweight pages served from Cloudflare's edge, so visitors aren't kept waiting.",
+    proof: { id: "maple-moss", label: "See Maple & Moss" },
+  },
+  {
+    area: "s4",
+    name: "Custom CMS",
+    line: "A Sanity CMS your team can update themselves, without touching code.",
+    proof: { id: "march1", label: "See the Sanity build" },
+  },
+];
 ---
 
-<section class="others">
+<section class="services" id="services" aria-labelledby="services-title">
   <div class="wrapper">
-    <ul class="list">
-      <li class="list-item odd">Technical SEO</li>
-      <li class="list-item even">Web design</li>
-      <li class="list-item odd">Performance Optimization</li>
-      <li class="list-item even">Custom CMS</li>
-    </ul>
+    <div class="services-cloth">
+      <div class="panel services-head" style="grid-area: hd; --cloth: var(--lilac);">
+        <span class="stitch" aria-hidden="true"></span>
+        <h2 class="services-title" id="services-title">Services</h2>
+      </div>
+      {services.map((service) => (
+        <div class="panel service" style={`grid-area: ${service.area};`}>
+          <span class="stitch" aria-hidden="true"></span>
+          <h3 class="service-name">{service.name}</h3>
+          <p class="service-line">{service.line}</p>
+          {service.proof && (
+            <a class="proof" href={`#project-${service.proof.id}`} data-open-project={service.proof.id}>
+              <span>{service.proof.label}</span>
+              <Icon name="mdi:arrow-right" aria-hidden="true" />
+            </a>
+          )}
+        </div>
+      ))}
+    </div>
   </div>
 </section>
 
+<script>
+  // A proof link scrolls to its project panel, then opens that panel's sheet.
+  document.querySelectorAll<HTMLAnchorElement>("[data-open-project]").forEach((link) => {
+    link.addEventListener("click", (e) => {
+      const panel = document.getElementById(`project-${link.dataset.openProject}`);
+      const open = panel?.querySelector<HTMLButtonElement>(".panel-open");
+      if (!panel || !open) return;
+      e.preventDefault();
+      panel.scrollIntoView({ block: "center", behavior: "instant" });
+      requestAnimationFrame(() => open.click());
+    });
+  });
+</script>
+
 <style>
-  .others {
-    padding-block: 144px;
+  /* Services continue the page cloth. A narrow Lilac heading tab runs down the
+     label column (the same two columns as the About tab above) beside a 2 x 2 of
+     service cuts. Courses are only as tall as their content, so short services
+     never sit in a half-empty block. */
+  .services-cloth {
+    --tab-pad: clamp(20px, 2.4vw, 36px);
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-template-areas:
+      "hd hd s1 s1 s1 s1 s1 s2 s2 s2 s2 s2"
+      "hd hd s3 s3 s3 s3 s3 s4 s4 s4 s4 s4";
   }
 
-  .list:has(.list-item:hover) .list-item:not(:hover) {
-    opacity: 0.2;
+  /* Checker the cloths: no two touching cuts share a hue across the 2 x 2. */
+  /* (The heading tab is child 1, so services are children 2 to 5.) */
+  .service:nth-child(2),
+  .service:nth-child(5) {
+    --cloth: var(--soft-white);
   }
 
-  .list-item {
-    padding-block: 0.33em;
-    font-family: 'Audiowide', sans-serif;
-    font-size: 3rem;
-    font-style: italic;
-    border-bottom: 1px solid rgba(135, 135, 135, 0.5);
+  .service:nth-child(3),
+  .service:nth-child(4) {
+    --cloth: var(--morning-mist);
   }
 
-  .list-item:nth-child(2n-1) {
-    transform: translateX(-500px);
+  .services-head {
+    padding: var(--tab-pad);
   }
 
-  .list-item:nth-child(2n) {
-    transform: translateX(500px);
+  /* The heading rides down its tab while the services scroll past. */
+  .services-title {
+    position: sticky;
+    top: var(--tab-pad);
+    font-size: var(--size-title);
   }
 
-  @media screen and (width < 900px) {
-    .list-item {
-      font-size: 2.3rem;
+  .service {
+    min-width: 0;
+    padding: clamp(24px, 3vw, 40px);
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  /* The same dashed inner stitch the project panels carry. */
+  .stitch {
+    position: absolute;
+    inset: 7px;
+    border: 1px dashed color-mix(in oklab, var(--ink) 30%, transparent);
+    pointer-events: none;
+  }
+
+  .service-name {
+    font-size: clamp(1.75rem, 4vw, 3rem);
+    line-height: 1.1;
+    letter-spacing: -0.015em;
+  }
+
+  .service-line {
+    max-width: 44ch;
+  }
+
+  /* The proof link sits at the foot of its panel, so links line up across a row. */
+  .proof {
+    align-self: flex-start;
+    margin-top: auto;
+    padding-top: 0.5rem;
+  }
+
+  /* Inline, so a wrapped label keeps its arrow right after the last word. */
+  .proof {
+    justify-self: start;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+    font-size: var(--size-body);
+    font-weight: 600;
+    text-decoration: none;
+    background-image: linear-gradient(var(--wax-yellow), var(--wax-yellow));
+    background-size: 100% 0;
+    background-position: 0 85%;
+    background-repeat: no-repeat;
+    transition: background-size 0.25s var(--ease-out);
+  }
+
+  .proof span {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+
+  .proof:hover {
+    background-size: 100% 40%;
+  }
+
+  .proof :global(svg) {
+    display: inline-block;
+    margin-left: 0.3em;
+    vertical-align: -0.15em;
+    width: 1.1em;
+    height: 1.1em;
+    transition: transform 0.25s var(--ease-out);
+  }
+
+  .proof:hover :global(svg) {
+    transform: translateX(3px);
+  }
+
+  /* Below 1100px the tab becomes a strip over the 2 x 2. */
+  @media (width < 1100px) {
+    .services-cloth {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-areas:
+        "hd hd"
+        "s1 s2"
+        "s3 s4";
+    }
+
+    .services-head {
+      padding-block: clamp(14px, 2vw, 20px);
+    }
+  }
+
+  /* One column: alternate the cloths down the stack instead. */
+  @media (width < 720px) {
+    .services-cloth {
+      grid-template-columns: 1fr;
+      grid-template-areas: "hd" "s1" "s2" "s3" "s4";
+    }
+
+    .service:nth-child(4) {
+      --cloth: var(--soft-white);
+    }
+
+    .service:nth-child(5) {
+      --cloth: var(--morning-mist);
     }
   }
 </style>
-<script>
-  import gsap from "gsap";
-  import { ScrollTrigger } from "gsap/ScrollTrigger";
-  
-  // Register the ScrollTrigger plugin
-  gsap.registerPlugin(ScrollTrigger);
-
-  let tl = gsap.timeline({
-    scrollTrigger: {
-      trigger: '.others',
-    }
-  });
-
-  tl.to('.odd', {x: '0', duration: 1, ease: 'power4.inOut'})
-  .to('.even', {x: '0', duration: 1, ease: 'power4.inOut'}, '=');
-</script>

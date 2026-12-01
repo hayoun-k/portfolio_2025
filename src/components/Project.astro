@@ -1,397 +1,352 @@
 ---
-import { Icon } from 'astro-icon/components';
+import { Image } from "astro:assets";
+import { Icon } from "astro-icon/components";
+import { categories } from "../data/projects.js";
 
-import { Image } from 'astro:assets';
-import NetConfig from '../assets/image/works/Network-Configure.png';
-import LandingPage from '../assets/image/works/landing-page_2.png';
-import Chart from '../assets/image/works/js-simulation-chart.png';
-import Sig from '../assets/image/works/email-signature.png';
-import ScoutPic from '../assets/image/works/photo-search-app.jpg';
-import Oreobot from '../assets/image/works/oreobot.png';
-
-const workImages = import.meta.glob("../assets/image/works/*.png", { eager: true, import: "default" });
-const workImageList = Object.values(workImages);
-
-const getImage = "../src/assets/image/works/";
-
-
-const projects = [
-    {
-      projectImage: NetConfig, 
-      projectTitle: "Network Setup Page", 
-      projectDescription: "This sleek and minimal HTML project is all about helping users set up their network connections—just like configuring a router! Whether it’s client-based or server-based, users can easily manage their network details like IP addresses, servers, and gateways without any fuss. It’s a no-frills, user-friendly interface that keeps things simple!"
-    },
-    {
-      projectImage: LandingPage, 
-      projectTitle: "Landing Page Development", 
-      projectDescription: "When it comes to developing landing pages, I’m all about building high-performing, lightning-fast pages that get results. I take your vision and turn it into a seamless, responsive experience using clean, efficient code. From integrating dynamic content to optimizing load times, I make sure every detail works perfectly across all devices. Ready for a landing page that not only looks great but works like a charm? Let’s make it happen!"
-    },
-    // {
-    //   projectImage: `${getImage}landing_page_webcosmos_desktop.png`, 
-    //   projectTitle: "Landing Page Development", 
-    //   projectDescription: "When it comes to developing landing pages, I’m all about building high-performing, lightning-fast pages that get results. I take your vision and turn it into a seamless, responsive experience using clean, efficient code. From integrating dynamic content to optimizing load times, I make sure every detail works perfectly across all devices. Ready for a landing page that not only looks great but works like a charm? Let’s make it happen!"
-    // },
-    {
-      projectImage: Chart, 
-      projectTitle: "Maplestory Simulator", 
-      projectDescription: "This is a custom-built web simulator designed for the Oreo Guild players on MapleStory's GMS Heroic servers (Kronos, Hyperion). It allows users to simulate Starforce enhancements by inputting equipment level, starting star, goal star, and various event settings like Starcatch, Shining StarForce events, Safeguard options, and MVP discounts. The simulator calculates meso consumption, enhancement attempts, item destruction chances, and provides detailed simulation logs, results, and statistical insights. It also features a cost table and success rate table for Starforcing based on user settings, complete with visualized simulation data using Plotly.js."
-    },
-
-    {
-      projectImage: Sig, 
-      projectTitle: "Responsive Email Signature", 
-      projectDescription: "Responsive, cross-platform email signature development"
-    },
-    {
-      projectImage: ScoutPic, 
-      projectTitle: "ScoutPicFinder", 
-      projectDescription: "This is a clean, responsive image search app built with Next.js. It allows users to search for photos using the Unsplash API and view results instantly. Users can open original images or download them in small, medium, or large sizes. The project features custom components like SearchBar, ImageList, and ImageShow, clean API handling with Axios, simple navigation with a logo and About page link, and custom fonts for a polished look. It’s fully responsive and credits Unsplash photographers in the footer."
-    },
-    {
-      projectImage: Oreobot,
-      projectTitle: "Discord Bot Development",
-      projectDescription: "A lightweight Discord bot built with JavaScript and Cloudflare Workers. It responds to slash commands like <code>/oreo</code> to send a random post from r/Oreos, and /ursus to display time windows adjusted to the user’s local time. The bot runs serverlessly, securely handles Discord interactions, and includes a custom script for registering commands globally."
-
-    },
-    // {
-    //   projectImage: `${getImage}PH_coming_soon.png`,
-    //   projectTitle: "Landing Page Design",
-    //   projectDescription: "Lorem Ipsum",
-    // },
-  ];
-    console.log(projects[1].projectImage.src);
-  const { class: className, } = Astro.props;
-// const {projectImage, projectTitle, projectDescription } = Astro.props;
+const { project, eager = false } = Astro.props;
+const category = categories[project.category];
+const dialogId = `sheet-${project.id}`;
+const titleId = `sheet-title-${project.id}`;
+const shortStack = project.techStack.slice(0, 3);
 ---
 
-<div class={className}>
-  {projects.map((project, index) => (
-    <div class="bento-item" key={project.projectTitle || index}>
-      <div class="project-wrapper">
-  
-        <div class="content" style={{backgroundImage: `url(${project.projectImage.src})`}}>
-  
+<article
+  id={`project-${project.id}`}
+  class="panel panel--project"
+  style={`grid-area: ${project.area}; --cloth: ${category.cloth};`}
+>
+  <span class="stitch" aria-hidden="true"></span>
+  <div class="shot">
+    <Image
+      src={project.image}
+      alt=""
+      widths={[480, 800, 1200]}
+      sizes="(width < 720px) 92vw, (width < 1100px) 50vw, 45vw"
+      loading={eager ? "eager" : "lazy"}
+      fetchpriority={project.area === "a" ? "high" : "auto"}
+      class="shot-img"
+    />
+    {project.pending && <span class="pending label">{project.pending}</span>}
+  </div>
+  <div class="caption">
+    <h3 class="panel-title">{project.title}</h3>
+    <p class="meta">
+      <span class="label">{category.label}</span>
+      {project.subject && <span class="subject">{project.subject}</span>}
+    </p>
+  </div>
+  <button
+    type="button"
+    class="panel-open"
+    aria-haspopup="dialog"
+    aria-controls={dialogId}
+    aria-label={`Open ${project.title}${project.subject ? `, ${project.subject}` : ""}`}
+  ></button>
+
+  <dialog class="sheet" id={dialogId} aria-labelledby={titleId}>
+    <div class="sheet-inner">
+      <button type="button" class="sheet-close" aria-label="Close project details">
+        <Icon name="mdi:close" />
+      </button>
+      <div class="sheet-media">
+        <div class="sheet-img-scroll">
+          <Image src={project.image} alt={`Screenshot of ${project.title}`} class="sheet-img" />
         </div>
-        <dialog class="project-popup dialog">
-          <div class="popup-wrapper">
-            <Icon name="mdi:close" class="closebutton"/>
-            <div class="popup-img-container">
-              <Image src={project.projectImage} alt={project.projectTitle} class="popup-img" />
-            </div>
-            <div class="popup-text">
-              <h3 class="popup-title">{project.projectTitle}</h3>
-              <p class="popup-description">
-                {project.projectTitle === "Discord Bot Development" ? (
-                  <>
-                    1A lightweight Discord bot built with JavaScript and Cloudflare Workers.
-                    It responds to slash commands like <code>/oreo</code> to send a random post from r/Oreos,
-                    and <code>/ursus</code> to display time windows adjusted to the user’s local time.
-                    The bot runs serverlessly, securely handles Discord interactions, and includes a custom script for registering commands globally.
-                  </>
-                ) : (
-                  project.projectDescription
-                )}
-              </p>
-            </div>
+      </div>
+      <div class="sheet-text">
+        <h3 class="sheet-title" id={titleId}>{project.title}</h3>
+        <p class="sheet-meta">
+          <span class="label">{category.label}</span>
+          {project.subject && <span>{project.subject}</span>}
+        </p>
+        {project.descriptionHtml ? (
+          <p class="sheet-description" set:html={project.descriptionHtml} />
+        ) : (
+          <p class="sheet-description">{project.description}</p>
+        )}
+        {project.techStack.length > 0 && (
+          <div class="sheet-stack">
+            <h4 class="label">Tech stack</h4>
+            <ul class="knots">
+              {project.techStack.map((tech) => <li class="knot">{tech}</li>)}
+            </ul>
           </div>
-        </dialog>
+        )}
       </div>
     </div>
-  ))}
-</div>
+  </dialog>
+</article>
 
-<script>
-  const open = document.querySelectorAll(".content");
-  const dialog = document.querySelectorAll(".dialog");
-  const closeButton = document.querySelectorAll(".closebutton");
-  // console.log(dialog);
-  // console.log(closeButton);
-  console.log(open);
-
-//   function openCheck(dialog) {
-//   if (dialog.open) {
-//     console.log("Dialog open");
-//   } else {
-//     console.log("Dialog closed");
-//   }
-// }
-
-    open.forEach((content, index) => content.addEventListener("click", () => {
-      dialog[index].showModal();
-      // dialog.showModal();
-      // openCheck(dialog);
-    }))
-
-    closeButton.forEach((button, index) => button.addEventListener("click", () => {
-      dialog[index].close();
-    }))
-
-    // closeButton.addEventListener("click", () => {
-    //   dialog.close();
-    //   openCheck(dialog);
-    // })
-
-</script>
 <style>
-  .content {
+  /* ---------- Panel ---------- */
+  .panel--project {
+    min-width: 0;
+    padding: clamp(14px, 1.6vw, 22px);
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    transition:
+      background-color 0.35s var(--ease-out),
+      border-color 0.35s var(--ease-out);
+  }
+
+  /* The dashed inner stitch, drawn in on load. */
+  .stitch {
+    position: absolute;
+    inset: 7px;
+    border: 1px dashed color-mix(in oklab, var(--ink) 30%, transparent);
+    pointer-events: none;
+  }
+
+  .shot {
+    flex: 1 1 auto;
+    min-height: 0;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid color-mix(in oklab, var(--cloth) 60%, var(--ink));
+    background-color: var(--soft-white);
+  }
+
+  /* Taken out of flow so a tall screenshot can never stretch its course. */
+  .shot-img {
+    position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    transition: transform 0.6s var(--ease-out);
   }
 
-  .bento-container {
-  max-width: 1200px;
-  /* height: 900px; */
-  margin-top: 2rem;
-  margin-inline: auto;
-  padding: 32px;
-  display: grid;
-  /* grid-template-columns:
-    28fr
-    11.3fr
-    7fr
-    18.3fr
-    28.5fr;
-  grid-template-rows: 
-    31.3fr
-    14.6fr
-    19.9fr
-    31.3fr; */
-  grid-template-areas: 
-    "a b b "
-    "a c d "
-    "e e f ";
-  gap: 24px;
-  /* overflow: hidden; */
-  background-color: var(--clr-lightpurple);
-  border: var(--border-sm);
-  position: relative;
-}
-
-.bento-container:has(.bento-item:hover) .bento-item:not(:hover) {
-    opacity: 0.7;
+  .pending {
+    position: absolute;
+    left: 10px;
+    bottom: 10px;
+    padding: 0.3rem 0.6rem;
+    background-color: var(--soft-white);
+    border: 1px solid var(--ink);
   }
 
-.project-wrapper {
-  width: 100%;
-  height: 100%;
-  position: relative;
-}
-
-/* .project-wrapper::after {
-  content: "";
-  width: 100%;
-  height: 100%;
-  position: absolute;
-  inset: 0;
-  background-color: rgba(55, 55, 55, 0.2);
-}
-
-.project-wrapper::after:hover {
-  background-color: none;
-} */
-
-.bento-item {
-  height: 100%;
-  padding: 40px;
-  /* overflow: hidden; */
-  border-radius: 15px;
-  /* filter: grayscale(0.25); */
-  transition: all ease-in-out 0.2s;
-  position: relative;
-}
-
-.bento-item:nth-of-type(1) {
-  grid-area: a;
-  background-color: #5078f3;
-  .content {
-    background-size: cover;
-  }
-}
-
-.bento-item:nth-of-type(2) {
-  grid-area: b;
-  background-color: #b4ffda;
-  .content {
-    background-size: cover;
-    background-position-x: 50%;
-  }
-}
-.bento-item:nth-of-type(3) {
-  grid-area: c;
-  background-color: #b4ffda;
-  .content {
-    background-size: cover;
-  }
-}
-.bento-item:nth-of-type(4) {
-  grid-area: d;
-  background-color: #b398ff;
-  .content {
-    background-size: cover;
-  }
-}
-.bento-item:nth-of-type(5) {
-  grid-area: e;
-  background-color: #ffe552;
-  .content {
-    background-size: cover;
-    background-position-x: 50%;
-  }
-}
-.bento-item:nth-of-type(6) {
-  grid-area: f;
-  background-color: #ffe552;
-  .content {
-    background-size: cover;
-  }
-}
-.bento-item:nth-of-type(7) {
-  grid-area: g;
-  background-color: #ffb4e6;
-  .content {
-    background-size: cover;
-  }
-}
-.bento-item:nth-of-type(8) {
-  grid-area: h;
-  background-color: #ffb4e6;
-  .content {
-    background-size: cover;
-    background-position: 50%;
-  }
-}
-.bento-item:nth-of-type(9) {
-  grid-area: i;
-  background-color: rgb(80, 120, 243);
-  .content {
-    background-size: cover;
-  }
-}
-
-.bento-item .content {
-  min-height: 250px;
-  border-radius: 12px;
-  filter: drop-shadow(0 0 20px rgba(0,0,0,0.25));
-  background-position: center top;
-}
-
-.project-popup[open] {
-  width: clamp(50%, 75vw, 90%);
-  padding: 2rem 3rem 3rem;
-  border: none;
-  border-radius: 15px;
-  background-color: rgb(33,33,33);
-  color: rgb(235, 235, 235);
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-
-}
-
-.project-popup:focus-visible {
-  outline: none;
-}
-
-.project-popup::backdrop {
-  background-color: rgba(105, 105, 105, 0.3);
-}
-
-.popup-wrapper {
-  height: 800px;
-  display: grid;
-  grid-template-columns: 2.5fr 1.5fr;
-  column-gap: 60px;
-  /* grid-template-areas:
-  "a b"
-  "a c"; */
-}
-
-.closebutton {
-  margin-left: auto;
-  display: block;
-  position: absolute;
-  top: 20px;
-  right: 16px;
-}
-
-.popup-img-container {
-  height: 100%;
-  /* grid-area: a; */
-  overflow-y: auto;
-  scrollbar-width: thin;
-  scrollbar-color: rgb(235,235,235) rgb(33,33,33);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-.popup-img {
-  max-width: 100%;
-  max-height: 100%;
-  object-fit: contain;
-  margin: auto;
-  display: block;
-}
-
-.popup-text {
-  padding-block: 30px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-}
-
-.popup-title {
-  margin-bottom: 1.6em;
-  /* grid-area: b; */
-  font-size: 2rem;
-}
-
-.popup-description {
-  /* grid-area: c; */
-  font-size: 1.2rem;
-  line-height: 1.6;
-}
-
-.popup-description code {
-  padding: .15rem .3rem;
-  border-radius: .25rem;
-  color: #0d0d0d;
-  font-size: .875em;
-  font-weight: 500;
-  background-color: #ececec;
-}
-
-@media screen and (width < 960px) {
-  .bento-container {
-    grid-template-areas: 
-    "a b"
-    "a c"
-    "d e"
-    "f e";
-  }
-}
-
-@media screen  and (width < 720px) {
-  .bento-container {
-    height:fit-content;
-    grid-template-columns: 1fr 1fr;
-    grid-template-rows: auto;
-    grid-template-areas: unset;
+  .caption {
+    flex: 0 0 auto;
+    display: grid;
+    gap: 0.2rem;
   }
 
-  .bento-container .bento-item {
-    grid-area: unset;
-    aspect-ratio: 1 / 1.33;
+  .panel-title {
+    font-size: clamp(1.25rem, 1.6vw, var(--size-title));
   }
 
-  .bento-item .content {
-    min-height: unset;
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 0.6rem;
+    font-size: 0.9375rem;
+    line-height: 1.4;
+    color: var(--ink);
   }
-}
 
-@media screen and (width < 540px) {
-  .bento-container {
-    grid-template-columns: 1fr;
+  .meta .label {
+    color: var(--ink);
   }
-}
+
+  .subject {
+    min-width: 0;
+  }
+
+  /* One button covers the panel, so the whole cloth piece opens the sheet. */
+  .panel-open {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+
+  .panel-open:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: -8px;
+  }
+
+  /* Light through the cloth. */
+  .panel--project:has(.panel-open:hover),
+  .panel--project:has(.panel-open:focus-visible) {
+    background-color: color-mix(in oklab, var(--cloth) 62%, var(--wax-yellow));
+    border-color: color-mix(in oklab, var(--cloth) 55%, var(--ink));
+  }
+
+  .panel--project:has(.panel-open:hover) .shot-img {
+    transform: scale(1.02);
+  }
+
+  /* ---------- Detail sheet ---------- */
+  .sheet {
+    width: min(1200px, 90vw);
+    max-width: none;
+    max-height: calc(100dvh - 4rem);
+    margin: auto;
+    padding: 0;
+    border: var(--seam-width) solid color-mix(in oklab, var(--morning-mist) 60%, var(--ink));
+    background-color: var(--soft-white);
+    background-image: var(--weave);
+    background-blend-mode: normal;
+    color: var(--ink);
+    box-shadow: 0 24px 60px -20px rgb(41 46 57 / 0.35);
+    overflow: hidden;
+  }
+
+  .sheet::backdrop {
+    background-color: rgb(41 46 57 / 0.4);
+  }
+
+  .sheet-inner {
+    height: min(760px, calc(100dvh - 4rem - 4px));
+    padding: clamp(1.25rem, 3vw, 2.5rem);
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    column-gap: clamp(1.5rem, 4vw, 3.5rem);
+    position: relative;
+    background-color: color-mix(in oklab, var(--soft-white) 96%, transparent);
+  }
+
+  .sheet-close {
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    z-index: 1;
+    border: 0;
+    background: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: background-color 0.2s var(--ease-out);
+  }
+
+  .sheet-close:hover {
+    background-color: var(--wax-yellow);
+  }
+
+  .sheet-media {
+    min-height: 0;
+    border: 1px solid color-mix(in oklab, var(--morning-mist) 50%, var(--ink));
+    background-color: var(--morning-mist);
+  }
+
+  .sheet-img-scroll {
+    height: 100%;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--ink) var(--morning-mist);
+  }
+
+  .sheet-img {
+    width: 100%;
+    height: auto;
+  }
+
+  .sheet-text {
+    min-height: 0;
+    overflow-y: auto;
+    padding-block: 0.5rem;
+    padding-right: 0.5rem;
+    scrollbar-width: thin;
+    scrollbar-color: var(--ink) var(--soft-white);
+  }
+
+  .sheet-title {
+    max-width: 18ch;
+    margin-top: 1.5rem;
+    font-size: var(--size-title);
+  }
+
+  .sheet-meta {
+    margin-top: 0.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 0.6rem;
+    font-size: 0.9375rem;
+    color: var(--ink);
+  }
+
+  .sheet-meta .label {
+    color: var(--ink);
+  }
+
+  .sheet-description {
+    max-width: 62ch;
+    margin-top: 1.5rem;
+    font-size: 1.0625rem;
+    line-height: 1.65;
+  }
+
+  .sheet-description :global(code) {
+    padding: 0.1rem 0.35rem;
+    background-color: var(--morning-mist);
+    font-size: 0.9em;
+  }
+
+  .sheet-stack {
+    margin-top: 2rem;
+    padding-top: 1.25rem;
+    border-top: 3px double color-mix(in oklab, var(--morning-mist) 50%, var(--ink));
+  }
+
+  .knots {
+    margin-top: 0.75rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .knot {
+    padding: 0.3rem 0.8rem;
+    border: 1px solid color-mix(in oklab, var(--skyway) 70%, var(--ink));
+    background-color: var(--skyway);
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  @media (width < 720px) {
+    .shot {
+      flex: 0 0 auto;
+      aspect-ratio: 16 / 10;
+    }
+
+    .sheet {
+      width: 94vw;
+      max-height: calc(100dvh - 2rem);
+    }
+
+    .sheet-inner {
+      height: auto;
+      max-height: calc(100dvh - 2rem - 4px);
+      padding: 3.25rem 1.25rem 1.5rem;
+      grid-template-columns: 1fr;
+      row-gap: 1.25rem;
+      overflow-y: auto;
+    }
+
+    .sheet-img-scroll {
+      max-height: 40dvh;
+    }
+
+    .sheet-text {
+      overflow: visible;
+      padding: 0;
+    }
+
+    .sheet-title {
+      margin-top: 0;
+      font-size: 1.5rem;
+    }
+
+    .sheet-description {
+      font-size: 1rem;
+    }
+  }
 </style>
