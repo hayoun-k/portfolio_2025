@@ -11,6 +11,7 @@ const shortStack = project.techStack.slice(0, 3);
 ---
 
 <article
+  id={`project-${project.id}`}
   class="panel panel--project"
   style={`grid-area: ${project.area}; --cloth: ${category.cloth};`}
 >
@@ -106,7 +107,10 @@ const shortStack = project.techStack.slice(0, 3);
     background-color: var(--soft-white);
   }
 
+  /* Taken out of flow so a tall screenshot can never stretch its course. */
   .shot-img {
+    position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;

@@ -14,6 +14,17 @@ const { title = "Hayoun K. · Web design and development, Los Angeles" } = Astro
 		<meta name="generator" content={Astro.generator} />
 		<meta name="description" content="Hayoun K. designs and builds websites in Los Angeles: web design, technical SEO, performance optimization and custom CMS." />
 		<title>{title}</title>
+		<!-- Hide every panel but the greeting before first paint, so the cloth can be sewn in
+		     around it (src/components/sewIn.js). If that script never takes over, show all after 3s. -->
+		<script is:inline>
+			(function () {
+				var root = document.documentElement;
+				root.classList.add("sew");
+				setTimeout(function () {
+					if (!root.classList.contains("sew-ready")) root.classList.remove("sew");
+				}, 3000);
+			})();
+		</script>
 	</head>
 	<body>
 		<a class="skip-link" href="#work">Skip to work</a>
@@ -90,7 +101,9 @@ const { title = "Hayoun K. · Web design and development, Los Angeles" } = Astro
 		-webkit-text-size-adjust: 100%;
 	}
 
+	/* Panels arriving from the side must never open a horizontal scroll. */
 	body {
+		overflow-x: clip;
 		min-height: 100vh;
 		background-color: var(--soft-white);
 		color: var(--ink);
@@ -151,6 +164,11 @@ const { title = "Hayoun K. · Web design and development, Los Angeles" } = Astro
 		letter-spacing: 0.06em;
 		text-transform: uppercase;
 		line-height: 1.3;
+	}
+
+	.sew main .panel:not(.panel--greeting),
+	.sew footer .panel {
+		visibility: hidden;
 	}
 
 	.wrapper {

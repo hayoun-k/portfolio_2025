@@ -23,11 +23,22 @@ typography:
     fontWeight: 600
     lineHeight: 1.05
     letterSpacing: "-0.02em"
+  service:
+    fontFamily: "Hahmlet, Iowan Old Style, Georgia, serif"
+    fontSize: "clamp(1.75rem, 4vw, 3rem)"
+    fontWeight: 600
+    lineHeight: 1.1
+    letterSpacing: "-0.015em"
   title:
     fontFamily: "Hahmlet, Iowan Old Style, Georgia, serif"
     fontSize: "1.75rem"
     fontWeight: 600
     lineHeight: 1.1
+    letterSpacing: "-0.01em"
+  name:
+    fontFamily: "Hahmlet, Iowan Old Style, Georgia, serif"
+    fontSize: "1.375rem"
+    fontWeight: 600
     letterSpacing: "-0.01em"
   lead:
     fontFamily: "Manrope, system-ui, sans-serif"
@@ -39,6 +50,24 @@ typography:
     fontSize: "1.125rem"
     fontWeight: 400
     lineHeight: 1.6
+  sheet-body:
+    fontFamily: "Manrope, system-ui, sans-serif"
+    fontSize: "1.0625rem"
+    fontWeight: 400
+    lineHeight: 1.65
+  nav:
+    fontFamily: "Manrope, system-ui, sans-serif"
+    fontSize: "1rem"
+    fontWeight: 600
+  meta:
+    fontFamily: "Manrope, system-ui, sans-serif"
+    fontSize: "0.9375rem"
+    fontWeight: 400
+    lineHeight: 1.4
+  knot:
+    fontFamily: "Manrope, system-ui, sans-serif"
+    fontSize: "0.875rem"
+    fontWeight: 600
   label:
     fontFamily: "Manrope, system-ui, sans-serif"
     fontSize: "0.8125rem"
@@ -54,13 +83,18 @@ spacing:
   panel-lg: "clamp(20px, 3vw, 44px)"
   gutter: "clamp(16px, 3vw, 40px)"
   course: "clamp(180px, 22vh, 240px)"
-  section: "clamp(4rem, 9vw, 8rem)"
 components:
   panel-greeting:
     backgroundColor: "{colors.soft-white}"
     textColor: "{colors.ink}"
     rounded: "{rounded.none}"
     padding: "{spacing.panel-lg}"
+  pin-place:
+    backgroundColor: "{colors.icy-pink}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.none}"
+    padding: "2px"
+    size: "1.1rem"
   panel-project-client:
     backgroundColor: "{colors.skyway}"
     textColor: "{colors.ink}"
@@ -78,11 +112,6 @@ components:
     padding: "{spacing.panel-sm}"
   panel-project-hover:
     backgroundColor: "color-mix(in oklab, var(--cloth) 62%, #ede9ad)"
-  panel-place:
-    backgroundColor: "{colors.icy-pink}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.none}"
-    padding: "{spacing.panel-sm}"
   button-contact:
     backgroundColor: "transparent"
     textColor: "{colors.ink}"
@@ -100,17 +129,36 @@ components:
     textColor: "{colors.ink}"
     rounded: "{rounded.none}"
     padding: "clamp(1.25rem, 3vw, 2.5rem)"
-  panel-tools:
-    backgroundColor: "{colors.soft-white}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.none}"
-    padding: "{spacing.panel-md}"
-  services-panel:
+  panel-about:
     backgroundColor: "{colors.soft-white}"
     textColor: "{colors.ink}"
     rounded: "{rounded.none}"
     padding: "clamp(24px, 4vw, 56px)"
-  services-row-hover:
+  chip-about:
+    backgroundColor: "{colors.lilac}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.none}"
+    padding: "4px"
+    size: "1.75rem"
+  services-head:
+    backgroundColor: "{colors.soft-white}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.none}"
+    padding: "{spacing.panel-lg}"
+  service-panel-mist:
+    backgroundColor: "{colors.morning-mist}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.none}"
+    padding: "clamp(24px, 3vw, 40px)"
+  service-panel-white:
+    backgroundColor: "{colors.soft-white}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.none}"
+    padding: "clamp(24px, 3vw, 40px)"
+  link-proof:
+    backgroundColor: "transparent"
+    textColor: "{colors.ink}"
+  link-proof-hover:
     backgroundColor: "{colors.wax-yellow}"
 ---
 
@@ -119,12 +167,13 @@ components:
 <!-- impeccable:design-map -->
 Name: Hayoun K. Portfolio
 Colors: primary: skyway #adbed3; secondary: morning-mist #cfdfdb; tertiary: icy-pink #fbd3d9; neutral: soft-white #fafaf8; secondary: lilac #bdb0d0; tertiary: wax-yellow #ede9ad; neutral: ink #292e39 (+1 more in the sidecar)
-Fonts: Hahmlet (display, headline, title); Manrope (lead, body, label)
+Fonts: Hahmlet (display, headline, service, title, name); Manrope (lead, body, sheet-body, nav, meta, knot, label)
 Spacing: seam 2px, panel-sm clamp(14px, 1.6vw, 22px), panel-md clamp(16px, 2vw, 28px), panel-lg clamp(20px, 3vw, 44px), gutter clamp(16px, 3vw, 40px), course clamp(180px, 22vh, 240px) (+1 more in the frontmatter)
 Radius: none 0
 North Star: "The Jogakbo"
 Rules:
 - The Light-Through Rule. Wax Yellow never fills a panel at rest.
+- The Glow-Means-Click Rule. Only a panel that is itself a control takes the light-through hover.
 - The Seam-From-Cloth Rule. A panel's border is never a fixed gray or black.
 - The Label-Travels-With-Color Rule. Category color (Skyway client, Mist demo/build, Lilac personal/community) is always accompanied by the category label in text.
 - The Ink-Only Type Rule. All type is Ink; Ink Soft is reserved for the footer sign-off.
@@ -143,7 +192,7 @@ Don't:
 - Don't lay a texture over screenshots or the viewport; the weave lives inside the panels.
 - Don't use gray or black seams; seams always derive from the panel's cloth.
 - Don't set type in panel hues or add a dark theme; the world is light only.
-- Don't add load animations beyond the one stitch-in.
+- Don't add load animations beyond the sew-in (with its stitch-in) and the greeting type-in.
 Do:
 - Do build new content as a panel in the cloth: square, 2px seam mixed from its own cloth toward Ink, touching its neighbors.
 - (+6 more)

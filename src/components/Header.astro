@@ -4,7 +4,8 @@
   <a class="name" href="/">Hayoun K.</a>
   <nav aria-label="Main">
     <ul class="nav-list">
-      <li><a href="#work">Work</a></li>
+      <li class="nav-work"><a href="#work">Work</a></li>
+      <li><a href="#about">About</a></li>
       <li><a href="#services">Services</a></li>
       <li><a class="nav-contact" href="#contact">Contact</a></li>
     </ul>
@@ -71,8 +72,17 @@
       font-size: 0.9375rem;
     }
 
+    .nav-list {
+      gap: 0.75rem;
+    }
+
     .nav-list .nav-contact {
       padding: 0.35rem 0.7rem;
+    }
+
+    /* The work starts right under the header on a phone, so its link gives way first. */
+    .nav-work {
+      display: none;
     }
   }
 </style>

@@ -4,17 +4,16 @@ import LandingPage from "../assets/image/works/landing-page_2.png";
 import Chart from "../assets/image/works/js-simulation-chart.png";
 import ScoutPic from "../assets/image/works/photo-search-app.jpg";
 import Oreobot from "../assets/image/works/oreobot.png";
+import ProperHoldings from "../assets/image/works/properholdings.jpg";
 
 /**
  * Categories pick the panel's cloth:
- * client → skyway, demo/build → morning mist, community/personal → lilac.
+ * client → skyway, demo → morning mist, community/personal → lilac.
  * The label always travels with the color, so color is never the only signal.
  */
 export const categories = {
   client: { label: "Client", cloth: "var(--skyway)" },
   demo: { label: "Demo", cloth: "var(--morning-mist)" },
-  // TODO: confirm whether the landing page was client work; it uses a neutral label until then.
-  build: { label: "Web build", cloth: "var(--morning-mist)" },
   community: { label: "Community", cloth: "var(--lilac)" },
   personal: { label: "Personal", cloth: "var(--lilac)" },
 };
@@ -24,8 +23,8 @@ export const projects = [
     id: "march1",
     area: "a",
     image: March1Women,
-    title: "Website Development",
-    subject: "3.1 Women's Association in the United States",
+    title: "3.1 Women's Association",
+    subject: "Bilingual website · design, build and Sanity CMS",
     category: "client",
     techStack: ["Astro", "Tailwind CSS", "Sanity", "Cloudflare Pages"],
     description:
@@ -35,8 +34,8 @@ export const projects = [
     id: "maple-moss",
     area: "b",
     image: MapleMoss,
-    title: "AI powered Chatbot",
-    subject: "Maple & Moss café demo",
+    title: "Maple & Moss",
+    subject: "Café website with an AI chatbot",
     category: "demo",
     pending: "Screenshot updating",
     techStack: [
@@ -44,7 +43,6 @@ export const projects = [
       "Workers AI",
       "AI Gateway",
       "D1",
-      "OpenAI GPT-6 Luna",
       "Vanilla HTML/CSS/JS",
     ],
     description:
@@ -54,11 +52,31 @@ export const projects = [
     id: "landing",
     area: "c",
     image: LandingPage,
-    title: "Landing Page Development",
-    category: "build",
+    // TODO: confirm the client or product name; drafted from the screenshot's telehealth copy.
+    title: "Telehealth Landing Page",
+    subject: "Responsive landing page for a telehealth client",
+    category: "client",
     techStack: [],
     description:
-      "When it comes to developing landing pages, I’m all about building high-performing, lightning-fast pages that get results. I take your vision and turn it into a seamless, responsive experience using clean, efficient code. From integrating dynamic content to optimizing load times, I make sure every detail works perfectly across all devices. Ready for a landing page that not only looks great but works like a charm? Let’s make it happen!",
+      "A landing page I built for a client’s telehealth platform. It introduces the platform, shows how it helps people stay healthy at work and at home, and leads visitors to get started. I turned the design into clean, responsive code that holds its layout from phones to wide desktop screens, and kept the page light so it loads quickly.",
+  },
+  {
+    id: "proper-holdings",
+    area: "h",
+    image: ProperHoldings,
+    title: "Proper Holdings",
+    subject: "Vacation rental site with a direct-booking engine",
+    category: "client",
+    techStack: [
+      "Astro",
+      "Cloudflare Workers",
+      "Cloudflare D1",
+      "Stripe",
+      "Hospitable API",
+      "iCal sync",
+    ],
+    description:
+      "Proper Holdings is a short-term and vacation rental property management company. I'm building its website and its own direct-booking platform, so guests can book stays straight from the company instead of only through Airbnb or VRBO. The marketing side covers the home page, corporate stays, neighborhoods, property listings, and testimonials, and I'm moving it from an older static HTML site to Astro. Behind it is a full booking engine: guests check live availability, pick their dates, and pay securely with Stripe. Bookings sync with Hospitable, the company's property management system, and a scheduled job pulls in the Airbnb and VRBO calendars every six hours so dates are never double-booked. An admin page lets the team manage bookings in one place. Instead of a static site, it runs on Cloudflare's edge network as a Cloudflare Worker, with bookings and properties stored in a Cloudflare D1 database.",
   },
   {
     id: "starforce",
@@ -86,8 +104,8 @@ export const projects = [
     id: "oreobot",
     area: "f",
     image: Oreobot,
-    title: "Discord Bot Development",
-    subject: "Slash-command bot on Cloudflare Workers",
+    title: "Oreobot",
+    subject: "Discord bot on Cloudflare Workers",
     category: "personal",
     techStack: ["JavaScript", "Cloudflare Workers"],
     // Authored markup (inline <code>), rendered with set:html.

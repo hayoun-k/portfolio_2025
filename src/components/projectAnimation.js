@@ -8,21 +8,7 @@ const panels = gsap.utils.toArray(".panel--project");
 let active = null;   // { panel, dialog, shot, fade, tl }
 let closing = false;
 
-/* ---------- The one authored moment: seams stitch in, in reading order. ---------- */
-if (!reduceMotion.matches) {
-  gsap.fromTo(
-    ".panel--project .stitch",
-    { clipPath: "inset(0 100% 100% 0)" },
-    {
-      clipPath: "inset(0 0% 0% 0)",
-      duration: 0.7,
-      ease: "expo.out",
-      stagger: 0.06,
-      delay: 0.15,
-      clearProps: "clipPath",
-    },
-  );
-}
+/* The stitch-in now runs as each panel lands: see sewIn.js. */
 
 /* ---------- Panel → sheet unfold ---------- */
 function fitVars(dialog, target) {
