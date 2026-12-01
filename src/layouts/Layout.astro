@@ -171,6 +171,14 @@ const { title = "Hayoun K. · Web design and development, Los Angeles" } = Astro
 		visibility: hidden;
 	}
 
+	/* The dashed inner stitch every panel but the greeting carries (Ink at 30%, 7px in). */
+	.panel > .stitch {
+		position: absolute;
+		inset: 7px;
+		border: 1px dashed color-mix(in oklab, var(--ink) 30%, transparent);
+		pointer-events: none;
+	}
+
 	.wrapper {
 		max-width: 1440px;
 		margin-inline: auto;

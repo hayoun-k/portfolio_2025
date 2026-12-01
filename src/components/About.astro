@@ -9,12 +9,14 @@ const [lead, ...notes] = about;
   <div class="wrapper">
     <div class="about-cloth">
       <div class="panel about-head" style="--cloth: var(--soft-white);">
+        <span class="stitch" aria-hidden="true"></span>
         <h2 class="about-title" id="about-title">
           <Icon name="mdi:hand-wave-outline" class="about-chip" aria-hidden="true" />
           About
         </h2>
       </div>
       <div class="panel about-body" style="--cloth: var(--icy-pink);">
+        <span class="stitch" aria-hidden="true"></span>
         <p class="about-lead">{lead}</p>
         <div class="about-notes">
           {notes.map((paragraph) => <p>{paragraph}</p>)}

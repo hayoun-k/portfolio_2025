@@ -12,6 +12,7 @@ const handle = (url) => (url ? new URL(url).pathname.split("/").filter(Boolean).
 <footer class="wrapper footer">
   <section class="contact" id="contact" aria-labelledby="contact-title">
     <div class="panel contact-main" style="--cloth: var(--skyway);">
+      <span class="stitch" aria-hidden="true"></span>
       <div class="contact-intro">
         <h2 class="contact-title" id="contact-title">Contact</h2>
         <p class="invite">Hiring, or need a website? Email me.</p>
@@ -20,6 +21,7 @@ const handle = (url) => (url ? new URL(url).pathname.split("/").filter(Boolean).
     </div>
     {GITHUB && (
       <a class="panel contact-link" href={GITHUB} style="--cloth: var(--morning-mist);" rel="me">
+        <span class="stitch" aria-hidden="true"></span>
         <Icon name="mdi:github" aria-hidden="true" />
         <span class="contact-link-text">
           <span class="contact-link-name">GitHub</span>
@@ -29,6 +31,7 @@ const handle = (url) => (url ? new URL(url).pathname.split("/").filter(Boolean).
     )}
     {LINKEDIN && (
       <a class="panel contact-link" href={LINKEDIN} style="--cloth: var(--lilac);" rel="me">
+        <span class="stitch" aria-hidden="true"></span>
         <Icon name="mdi:linkedin" aria-hidden="true" />
         <span class="contact-link-text">
           <span class="contact-link-name">LinkedIn</span>
