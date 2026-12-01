@@ -322,13 +322,24 @@ const shortStack = project.techStack.slice(0, 3);
       max-height: calc(100dvh - 2rem);
     }
 
+    /* The text scrolls here, so the close button is placed against the dialog
+       instead (static inner), and stays in reach however far the reader scrolls. */
     .sheet-inner {
+      position: static;
       height: auto;
       max-height: calc(100dvh - 2rem - 4px);
       padding: 3.25rem 1.25rem 1.5rem;
       grid-template-columns: 1fr;
       row-gap: 1.25rem;
       overflow-y: auto;
+    }
+
+    /* Text passes under it, so it carries the sheet's own cloth and seam. */
+    .sheet-close {
+      top: 0.375rem;
+      right: 0.375rem;
+      background-color: var(--soft-white);
+      border: 1px solid color-mix(in oklab, var(--soft-white) 70%, var(--ink));
     }
 
     .sheet-img-scroll {
