@@ -7,7 +7,7 @@ import Oreobot from "../assets/image/works/oreobot.png";
 import ProperHoldings from "../assets/image/works/properholdings.jpg";
 
 /**
- * Categories pick the panel's cloth:
+ * Categories pick the panel’s cloth:
  * client → skyway, demo → morning mist, community/personal → lilac.
  * The label always travels with the color, so color is never the only signal.
  */
@@ -23,12 +23,13 @@ export const projects = [
     id: "march1",
     area: "a",
     image: March1Women,
-    title: "3.1 Women's Association",
+    title: "3.1 Women’s Association",
     subject: "Bilingual website · design, build and Sanity CMS",
     category: "client",
     techStack: ["Astro", "Tailwind CSS", "Sanity", "Cloudflare Pages"],
-    description:
-      "The 3.1 Women's Association in the United States (미주3.1여성동지회) is a nonprofit that honors the women of the Korean independence movement. I designed and built its bilingual Korean and English website from start to finish. I created the visual design, from the warm, archival look to the hero built around a historic handwritten Korean flag, and developed it as a fast, responsive Astro site styled with Tailwind CSS. I set up Sanity as the content management system, so the team can post announcements, press coverage, videos, and history programs themselves without touching code. I also handled hosting and deployment on Cloudflare Pages. The result is a site that is easy for visitors to navigate and easy for the organization to keep up to date.",
+    // Authored markup: the Korean name carries lang="ko" so it is voiced and set as Korean.
+    descriptionHtml:
+      "The 3.1 Women’s Association in the United States (<span lang=\"ko\">미주3.1여성동지회</span>) is a nonprofit that honors the women of the Korean independence movement. I designed and built its bilingual Korean and English website from start to finish. I created the visual design, from the warm, archival look to the hero built around a historic handwritten Korean flag, and developed it as a fast, responsive Astro site styled with Tailwind CSS. I set up Sanity as the content management system, so the team can post announcements, press coverage, videos, and history programs themselves without touching code. I also handled hosting and deployment on Cloudflare Pages. The result is a site that is easy for visitors to navigate and easy for the organization to keep up to date.",
   },
   {
     id: "maple-moss",
@@ -52,7 +53,7 @@ export const projects = [
     id: "landing",
     area: "c",
     image: LandingPage,
-    // TODO: confirm the client or product name; drafted from the screenshot's telehealth copy.
+    // TODO: confirm the client or product name; drafted from the screenshot’s telehealth copy.
     title: "Telehealth Landing Page",
     subject: "Responsive landing page for a telehealth client",
     category: "client",
@@ -76,7 +77,7 @@ export const projects = [
       "iCal sync",
     ],
     description:
-      "Proper Holdings is a short-term and vacation rental property management company. I'm building its website and its own direct-booking platform, so guests can book stays straight from the company instead of only through Airbnb or VRBO. The marketing side covers the home page, corporate stays, neighborhoods, property listings, and testimonials, and I'm moving it from an older static HTML site to Astro. Behind it is a full booking engine: guests check live availability, pick their dates, and pay securely with Stripe. Bookings sync with Hospitable, the company's property management system, and a scheduled job pulls in the Airbnb and VRBO calendars every six hours so dates are never double-booked. An admin page lets the team manage bookings in one place. Instead of a static site, it runs on Cloudflare's edge network as a Cloudflare Worker, with bookings and properties stored in a Cloudflare D1 database.",
+      "Proper Holdings is a short-term and vacation rental property management company. I’m building its website and its own direct-booking platform, so guests can book stays straight from the company instead of only through Airbnb or VRBO. The marketing side covers the home page, corporate stays, neighborhoods, property listings, and testimonials, and I’m moving it from an older static HTML site to Astro. Behind it is a full booking engine: guests check live availability, pick their dates, and pay securely with Stripe. Bookings sync with Hospitable, the company’s property management system, and a scheduled job pulls in the Airbnb and VRBO calendars every six hours so dates are never double-booked. An admin page lets the team manage bookings in one place. Instead of a static site, it runs on Cloudflare’s edge network as a Cloudflare Worker, with bookings and properties stored in a Cloudflare D1 database.",
   },
   {
     id: "starforce",
@@ -87,7 +88,7 @@ export const projects = [
     category: "community",
     techStack: ["JavaScript", "Plotly.js"],
     description:
-      "This is a custom-built web simulator designed for the Oreo Guild players on MapleStory's GMS Heroic servers (Kronos, Hyperion). It allows users to simulate Starforce enhancements by inputting equipment level, starting star, goal star, and various event settings like Starcatch, Shining StarForce events, Safeguard options, and MVP discounts. The simulator calculates meso consumption, enhancement attempts, item destruction chances, and provides detailed simulation logs, results, and statistical insights. It also features a cost table and success rate table for Starforcing based on user settings, complete with visualized simulation data using Plotly.js.",
+      "This is a custom-built web simulator designed for the Oreo Guild players on MapleStory’s GMS Heroic servers (Kronos, Hyperion). It allows users to simulate Starforce enhancements by inputting equipment level, starting star, goal star, and various event settings like Starcatch, Shining StarForce events, Safeguard options, and MVP discounts. The simulator calculates meso consumption, enhancement attempts, item destruction chances, and provides detailed simulation logs, results, and statistical insights. It also features a cost table and success rate table for Starforcing based on user settings, complete with visualized simulation data using Plotly.js.",
   },
   {
     id: "scoutpic",

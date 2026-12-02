@@ -4,10 +4,10 @@
   <a class="name" href="/">Hayoun K.</a>
   <nav aria-label="Main">
     <ul class="nav-list">
-      <li class="nav-work"><a href="#work">Work</a></li>
-      <li><a href="#about">About</a></li>
-      <li><a href="#services">Services</a></li>
-      <li><a class="nav-contact" href="#contact">Contact</a></li>
+      <li class="nav-work"><a href="/#work">Work</a></li>
+      <li><a href="/#about">About</a></li>
+      <li><a href="/#services">Services</a></li>
+      <li><a class="nav-contact" href="/#contact">Contact</a></li>
     </ul>
   </nav>
 </header>
@@ -37,6 +37,7 @@
   }
 
   .nav-list a {
+    position: relative;
     font-size: 1rem;
     font-weight: 600;
     text-decoration: none;
@@ -46,6 +47,13 @@
     background-position: 0 85%;
     background-repeat: no-repeat;
     transition: background-size 0.25s var(--ease-out);
+  }
+
+  /* An invisible hit area: every link is at least 44px tall to a finger, drawn as before. */
+  .nav-list a::after {
+    content: "";
+    position: absolute;
+    inset: -8px -4px;
   }
 
   .nav-list a:hover {

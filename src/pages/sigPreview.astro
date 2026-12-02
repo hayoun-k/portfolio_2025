@@ -1,7 +1,125 @@
 ---
-import Layout from "../layouts/Layout.astro" ;
+import Layout from "../layouts/Layout.astro";
 import Esig from "../components/esig.astro";
 ---
-<Layout>
-  <Esig />
+
+<Layout title="Email signature · Hayoun K." noindex>
+  <main id="main" class="sig-page">
+    <h1 class="sig-title">Email signature</h1>
+
+    <!-- Shown on a plain white message body, the way a recipient sees it. -->
+    <div class="sig-mail">
+      <p class="sig-mail-body">Thanks, talk soon.</p>
+      <div id="signature"><Esig /></div>
+    </div>
+
+    <div class="sig-actions">
+      <button type="button" class="sig-copy" data-copy>Copy signature</button>
+      <span class="sig-status" role="status" aria-live="polite"></span>
+    </div>
+
+    <ol class="sig-steps">
+      <li><strong>Outlook for Windows or Mac:</strong> Settings, then Signatures, then New. Paste into the editor and save.</li>
+      <li><strong>Outlook on the web:</strong> Settings, Mail, Compose and reply. Paste into the signature box and save.</li>
+      <li>Send yourself a test message; Outlook shows the serif as Georgia, since mail clients don’t load web fonts.</li>
+    </ol>
+  </main>
 </Layout>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>("[data-copy]");
+  const status = document.querySelector<HTMLElement>(".sig-status");
+  const source = document.getElementById("signature");
+
+  button?.addEventListener("click", async () => {
+    if (!source || !status) return;
+    // Copy the tables only, without any dev-time attributes Astro adds.
+    const clone = source.cloneNode(true) as HTMLElement;
+    clone.querySelectorAll("*").forEach((el) => {
+      [...el.attributes].forEach((a) => a.name.startsWith("data-astro") && el.removeAttribute(a.name));
+    });
+    const html = clone.innerHTML.trim();
+    try {
+      await navigator.clipboard.write([
+        new ClipboardItem({
+          "text/html": new Blob([html], { type: "text/html" }),
+          "text/plain": new Blob([source.innerText], { type: "text/plain" }),
+        }),
+      ]);
+      status.textContent = "Copied. Paste it into Outlook’s signature editor.";
+    } catch {
+      // Fallback: select the rendered signature so Cmd/Ctrl+C copies it with formatting.
+      const range = document.createRange();
+      range.selectNodeContents(source);
+      const selection = window.getSelection();
+      selection?.removeAllRanges();
+      selection?.addRange(range);
+      status.textContent = "Selected. Press Cmd+C or Ctrl+C to copy.";
+    }
+  });
+</script>
+
+<style>
+  .sig-page {
+    max-width: 40rem;
+    margin-inline: auto;
+    padding: clamp(32px, 6vw, 72px) clamp(16px, 3vw, 40px);
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  .sig-title {
+    font-family: var(--font-display);
+    font-size: var(--size-title);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  .sig-mail {
+    padding: clamp(20px, 3vw, 36px);
+    background-color: #fff;
+    border: var(--seam-width) solid color-mix(in oklab, #fff 78%, var(--ink));
+    overflow-x: auto;
+  }
+
+  .sig-mail-body {
+    margin-bottom: 1.25rem;
+    font-size: 0.9375rem;
+  }
+
+  .sig-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .sig-copy {
+    padding: 0.45rem 1rem;
+    font-family: var(--font-text);
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--ink);
+    background-color: var(--skyway);
+    border: var(--seam-width) solid color-mix(in oklab, var(--skyway) 78%, var(--ink));
+    border-radius: 0;
+    cursor: pointer;
+    transition: background-color 0.3s var(--ease-out);
+  }
+
+  .sig-copy:hover {
+    background-color: color-mix(in oklab, var(--skyway) 62%, var(--wax-yellow));
+  }
+
+  .sig-status {
+    font-size: 0.9375rem;
+  }
+
+  .sig-steps {
+    padding-left: 1.25rem;
+    display: grid;
+    gap: 0.5rem;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+  }
+</style>

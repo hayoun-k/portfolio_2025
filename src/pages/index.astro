@@ -7,9 +7,9 @@ import Others from "../components/Others.astro";
 import Footer from "../components/Footer.astro";
 ---
 
-<Layout>
+<Layout sew>
 	<Header />
-	<main>
+	<main id="main">
 		<Cloth />
 		<About />
 		<Others />
@@ -18,5 +18,9 @@ import Footer from "../components/Footer.astro";
 </Layout>
 
 <script>
+	// One entry module for everything GSAP drives, so the browser fetches GSAP in the
+	// same request as the code that needs it instead of discovering it a hop later.
+	import "../components/greeting.js";
 	import "../components/sewIn.js";
+	import "../components/projectAnimation.js";
 </script>

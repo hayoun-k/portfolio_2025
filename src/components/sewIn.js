@@ -1,5 +1,6 @@
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { ARRIVED_LATE } from "./firstView.js";
 gsap.registerPlugin(ScrollTrigger);
 
 /* ---------- Sewing the cloth together around the greeting ----------
@@ -30,7 +31,8 @@ const TURN = 3;           // deg the outermost panel starts turned, unwinding as
 const NEAR = 1.06;        // starting scale: held above the table, nearer the eye
 const LIFT = "0 24px 60px -20px rgb(41 46 57 / 0.35)"; // the sheet lift, DESIGN.md's one shadow
 const FLAT = "0 0px 0px 0px rgb(41 46 57 / 0)";
-const FIRST_DELAY = 0.5;  // the greeting has the page to itself this long
+// The greeting has the page to itself this long; after a slow load it already has had.
+const FIRST_DELAY = ARRIVED_LATE ? 0.1 : 0.5;
 const DROP = 1.05;        // s per drop
 const LAND = 0.32;        // s into a drop when the panel reads as landed (expo.out is ~93% there)
 

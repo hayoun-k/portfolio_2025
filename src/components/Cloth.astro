@@ -17,8 +17,8 @@ const tools = [
   <section class="cloth" id="work" aria-label="Introduction and selected work">
     <div class="panel panel--greeting" style="grid-area: g; --cloth: var(--soft-white);">
       <h1 class="greeting">
-        <span class="visually-hidden">Hello I'm Hayoun</span>
-        <span class="typed" aria-hidden="true">Hello I'm Hayoun</span>
+        <span class="visually-hidden">Hello I’m Hayoun</span>
+        <span class="typed" aria-hidden="true">Hello I’m Hayoun</span>
       </h1>
       <p class="lead">I like to bring ideas into web.</p>
 
@@ -29,7 +29,7 @@ const tools = [
           <span class="place">
             <Icon name="mdi:map-marker-radius-outline" class="place-pin" aria-hidden="true" />
             Los Angeles
-            <span class="clock"><span class="visually-hidden">, local time </span><time id="la-time">&nbsp;</time></span>
+            <span class="clock" hidden><span class="visually-hidden">, local time </span><time id="la-time"></time></span>
           </span>
         </p>
         <h2 class="visually-hidden">Tech stack</h2>
@@ -44,7 +44,11 @@ const tools = [
       </div>
     </div>
 
-    {projects.map((project, index) => <Project project={project} eager={index < 3} />)}
+    <h2 class="visually-hidden">Selected work</h2>
+
+    {/* Only the two projects every first view shows (phone included) load eagerly; the rest
+        must not take bandwidth from them and the script before the sew-in starts. */}
+    {projects.map((project) => <Project project={project} eager={project.area === "a" || project.area === "b"} />)}
   </section>
 </div>
 
@@ -55,56 +59,20 @@ const tools = [
     hour: "numeric",
     minute: "2-digit",
   });
+  // Tick on each minute boundary, so the shown time is never up to 30s behind the real one.
   const tick = () => {
-    if (el) el.textContent = fmt.format(new Date());
+    if (!el) return;
+    const now = new Date();
+    el.textContent = fmt.format(now);
+    el.dateTime = now.toISOString();
+    setTimeout(tick, 60_000 - (now.getSeconds() * 1000 + now.getMilliseconds()) + 50);
   };
+  el?.closest(".clock")?.removeAttribute("hidden");
   tick();
-  setInterval(tick, 30_000);
 </script>
 
-<script>
-  import { gsap } from "gsap";
-
-  // The greeting types in under a Wax Yellow selection, which lifts once the line is done.
-  // Every letter is laid out from the start (hidden, not absent), so line breaks never move.
-  // Without JS or with reduced motion, the full greeting simply shows.
-  const typed = document.querySelector(".typed");
-  if (typed && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    const chars = [];
-    const makeChar = (c) => {
-      const span = document.createElement("span");
-      span.className = "ch";
-      span.textContent = c;
-      chars.push(span);
-      return span;
-    };
-
-    const words = typed.textContent.trim().split(" ");
-    typed.textContent = "";
-    words.forEach((word, i) => {
-      if (i > 0) typed.append(makeChar(" "));
-      const wrap = document.createElement("span");
-      wrap.className = "word";
-      [...word].forEach((c) => wrap.append(makeChar(c)));
-      typed.append(wrap);
-    });
-
-    typed.classList.add("is-typing");
-    const tl = gsap.timeline({ delay: 0.4 });
-    chars.forEach((ch, i) => {
-      tl.call(() => {
-        chars[i - 1]?.classList.remove("is-cursor");
-        ch.classList.add("is-shown", "is-cursor");
-      }, undefined, i * 0.08);
-    });
-    tl.call(() => {
-      typed.classList.remove("is-typing");
-      typed.classList.add("is-done");
-    }, undefined, chars.length * 0.08);
-  }
-</script>
-
-<script src="./projectAnimation.js"></script>
+{/* The greeting type-in and the project sheets run from the page's one script bundle
+    (src/pages/index.astro), so GSAP is fetched once, with no import chain. */}
 
 <style>
   .cloth {
@@ -122,25 +90,6 @@ const tools = [
       "d d d d d e e e e f f f"
       "d d d d d e e e e f f f";
     position: relative;
-  }
-
-  /* Every panel is a cut of cloth. Its border is its own hue pulled toward ink,
-     so where two panels meet the borders double into a darker kkiugi seam. */
-  :global(.panel) {
-    position: relative;
-    background-color: var(--cloth);
-    border: var(--seam-width) solid color-mix(in oklab, var(--cloth) 78%, var(--ink));
-  }
-
-  /* The ramie weave lives in the cloth itself; screenshots sit above it untouched. */
-  :global(.panel)::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background-image: var(--weave);
-    mix-blend-mode: multiply;
-    opacity: 0.14;
-    pointer-events: none;
   }
 
   .panel--greeting {
@@ -263,10 +212,27 @@ const tools = [
   }
 
   /* Two even rows of three: a deliberate set rather than a line that happens to wrap. */
+  /* Measured in em, so enlarged text drops columns instead of spilling under the next panel. */
+  .about {
+    container: about / inline-size;
+  }
+
   .tools {
     display: grid;
     grid-template-columns: repeat(3, max-content);
     gap: 0.5rem 1.5rem;
+  }
+
+  @container about (width < 15em) {
+    .tools {
+      grid-template-columns: repeat(2, max-content);
+    }
+  }
+
+  @container about (width < 12em) {
+    .tools {
+      grid-template-columns: max-content;
+    }
   }
 
   .tools li {
@@ -311,6 +277,13 @@ const tools = [
 
     .tools {
       gap: 0.5rem 0.75rem;
+    }
+
+    /* Full-width cuts would otherwise share the half-width course and crop their
+       screenshot to a thin strip; give them a 2:1 window instead. */
+    .cloth :global(:is([data-area="a"], [data-area="h"], [data-area="e"]) .shot) {
+      flex: 0 0 auto;
+      aspect-ratio: 2 / 1;
     }
   }
 

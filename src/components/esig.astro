@@ -1,43 +1,125 @@
 ---
+// Email signature: a small jogakbo cut from the site's cloth, built for Outlook.
+// Email clients drop web fonts, stylesheets and color-mix(), so everything here is
+// table layout with inline styles and solid hex values pre-mixed in OKLab:
+//   seam   = cloth 78% toward Ink (the site's panel border)
+//   stitch = Ink 30% over the cloth (the site's dashed inner stitch)
+// Heights are fixed so a stitch box always fills its panel in Word-based Outlook.
+import { EMAIL, GITHUB } from "../data/contact.js";
 
+const SITE = "https://hayounk.com";
+const siteLabel = new URL(SITE).host;
+const githubHandle = GITHUB ? new URL(GITHUB).pathname.split("/").filter(Boolean).pop() : "";
+
+const ink = "#292e39";
+const cloth = {
+  white: { fill: "#fafaf8", seam: "#c7c9ca", stitch: "#b5b7ba", double: "#95979d" },
+  mist: { fill: "#cfdfdb", seam: "#a7b4b5", stitch: "#99a5a7" },
+  sky: { fill: "#adbed3", seam: "#8d9cae", stitch: "#828fa1" },
+  pink: { fill: "#fbd3d9", seam: "#c8acb3" },
+};
+const hem = "#7f8389";
+
+const serif = "Hahmlet, 'Iowan Old Style', Georgia, serif";
+const sans = "Manrope, 'Segoe UI', Helvetica, Arial, sans-serif";
+
+const reset = "border-collapse:separate;mso-table-lspace:0;mso-table-rspace:0;";
+const label = `font-family:${sans};font-size:11px;line-height:14px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:${ink};mso-line-height-rule:exactly;`;
+const value = `font-family:${serif};font-size:16px;line-height:20px;font-weight:600;letter-spacing:-0.01em;color:${ink};mso-line-height-rule:exactly;`;
+const link = `color:${ink};text-decoration:underline;`;
+
+// A stitched panel: outer cut with its seam, inner dashed stitch 6px in.
+const panelTd = (c, width) =>
+  `width:${width}px;padding:6px;background-color:${c.fill};border:2px solid ${c.seam};vertical-align:top;`;
+const stitchTable = (c) => `${reset}border:1px dashed ${c.stitch};background-color:${c.fill};`;
 ---
-<table>
-  <tbody style="text-decoration: none; font-family: 'Trebuchet MS', sans-serif;">
-    <!-- <tr>
-      <td rowspan="6" style="border-right: 1px solid blue;">A</td>
-    </tr> -->
-    <tr style="margin-bottom: 4px; padding:0; display:block;">
-      <td style="padding: 0; display: block;">
-        <p style="margin: 0; font-size: 20px; font-weight: 700;">Hayoun Kim</p>
-      </td>
-    </tr>
-    <tr style="margin-bottom: 4px; padding:0; display:block;">
-      <td style="padding: 0; display: block;">
-        <p style="margin: 0; font-size: 16px; font-weight: 600;">Frontend Web Developer</p>
-      </td>
-    </tr>
-    <tr style="margin-bottom: 4px; padding:0; display:block;">
-      <td style="padding: 0; display: block;">
-        <a href="mailto:hayoun.k.1102@gmail.com" class="link" style="text-decoration: none; color: black;">
-          <img src="https://res.cloudinary.com/dyejlqo7e/image/upload/v1741901559/material-symbols--mail-outline-rounded_nprece.png" height="16" alt="icon" style="margin-top: 1px; vertical-align:text-top;">
-          <span style="vertical-align: baseline;">hayoun.k.1102@gmail.com</span>
-        </a>
-      </td>
-    </tr>
-    <tr style="margin-bottom: 4px; padding:0; display:block;">
-      <td style="padding: 0; display: block;">
-        <a href="https://hayounk.com" target="_blank" class="link" style="text-decoration: none; color: black;">
-          <img src="https://res.cloudinary.com/dyejlqo7e/image/upload/v1741901559/mdi--web_qc7k6q.png" height="16" alt="icon" style="margin-top: 1px; vertical-align:text-top;">
-          <span style="vertical-align: baseline;">hayounk.com</span>
-        </a>
-      </td>
-    </tr>
-    <tr style="margin-bottom: 4px; padding:0; display:block;">
-      <td style="padding: 0; display: block;">
-        <a href="https://github.com/hayoun-k" target="_blank" style="text-decoration: none;"><img src="https://res.cloudinary.com/dyejlqo7e/image/upload/v1741901663/mdi--github_h2fo65.png" height="18" alt=""></a>
-        <a href="#" style="text-decoration: none; color: inherit;"><img src="https://res.cloudinary.com/dyejlqo7e/image/upload/v1741901663/mdi--instagram_t8e4uh.png" height="18" alt=""></a>
-        <a href="#" style="text-decoration: none; color: inherit;"><img src="https://res.cloudinary.com/dyejlqo7e/image/upload/v1741901663/mdi--linkedin_ciy315.png" height="18" alt=""></a>
-      </td>
-    </tr>
-  </tbody>
+
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="440" style={`${reset}width:440px;`}>
+  <tr>
+    <td style="padding:0;">
+      <!-- Course 1: the name panel (undyed, no stitch, like the site's greeting) beside GitHub on Mist. -->
+      <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="440" style={`${reset}width:440px;`}>
+        <tr>
+          <td width="276" height="92" valign="top" bgcolor={cloth.white.fill} style={`width:236px;height:92px;padding:16px 18px;background-color:${cloth.white.fill};border:2px solid ${cloth.white.seam};vertical-align:top;`}>
+            <p style={`margin:0;font-family:${serif};font-size:24px;line-height:28px;font-weight:600;letter-spacing:-0.02em;color:${ink};mso-line-height-rule:exactly;`}>Hayoun K.</p>
+            <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style={`${reset}margin-top:12px;`}>
+              <tr>
+                <td style={`padding:9px 0 0;border-top:3px double ${cloth.white.double};`}>
+                  <p style={`margin:0;font-family:${sans};font-size:13px;line-height:18px;color:${ink};mso-line-height-rule:exactly;`}>Web designer &amp; developer</p>
+                  <table role="presentation" cellpadding="0" cellspacing="0" border="0" style={`${reset}margin-top:3px;`}>
+                    <tr>
+                      <!-- The place patch: a small Icy Pink cut, as the site pins Los Angeles. -->
+                      <td width="10" valign="middle" style="width:10px;padding:0;vertical-align:middle;">
+                        <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="10" style={`${reset}width:10px;`}>
+                          <tr>
+                            <td width="8" height="8" bgcolor={cloth.pink.fill} style={`box-sizing:content-box;width:8px;height:8px;padding:0;font-size:0;line-height:0;background-color:${cloth.pink.fill};border:1px solid ${cloth.pink.seam};`}>&nbsp;</td>
+                          </tr>
+                        </table>
+                      </td>
+                      <td width="7" style="width:7px;padding:0;font-size:0;line-height:0;">&nbsp;</td>
+                      <td valign="middle" style={`padding:0;vertical-align:middle;font-family:${sans};font-size:13px;line-height:18px;color:${ink};mso-line-height-rule:exactly;`}>Los Angeles</td>
+                    </tr>
+                  </table>
+                </td>
+              </tr>
+            </table>
+          </td>
+          {GITHUB && (
+            <td width="164" valign="top" bgcolor={cloth.mist.fill} style={panelTd(cloth.mist, 144)}>
+              <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style={stitchTable(cloth.mist)}>
+                <tr>
+                  <td height="52" valign="top" style={`height:52px;padding:10px 12px 0;vertical-align:top;${label}`}>GitHub</td>
+                </tr>
+                <tr>
+                  <td height="58" valign="bottom" style={`height:58px;padding:0 12px 10px;vertical-align:bottom;${value}`}>
+                    <a href={GITHUB} style={link}>{githubHandle}</a>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          )}
+        </tr>
+      </table>
+    </td>
+  </tr>
+  <tr>
+    <td style="padding:0;">
+      <!-- Course 2: contact on Skyway, the site on Soft White, cut at a different line than the course above. -->
+      <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="440" style={`${reset}width:440px;`}>
+        <tr>
+          <td width="224" valign="top" bgcolor={cloth.sky.fill} style={panelTd(cloth.sky, 204)}>
+            <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style={stitchTable(cloth.sky)}>
+              <tr>
+                <td height="26" valign="top" style={`height:26px;padding:10px 12px 0;vertical-align:top;${label}`}>Email</td>
+              </tr>
+              <tr>
+                <td height="30" valign="bottom" style={`height:30px;padding:0 12px 10px;vertical-align:bottom;${value}`}>
+                  <a href={`mailto:${EMAIL}`} style={link}>{EMAIL}</a>
+                </td>
+              </tr>
+            </table>
+          </td>
+          <td width="216" valign="top" bgcolor={cloth.white.fill} style={panelTd(cloth.white, 196)}>
+            <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style={stitchTable(cloth.white)}>
+              <tr>
+                <td height="26" valign="top" style={`height:26px;padding:10px 12px 0;vertical-align:top;${label}`}>Portfolio</td>
+              </tr>
+              <tr>
+                <td height="30" valign="bottom" style={`height:30px;padding:0 12px 10px;vertical-align:bottom;${value}`}>
+                  <a href={SITE} style={link}>{siteLabel}</a>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+  <tr>
+    <!-- The hem: the site's dashed line under the last course of the cloth. -->
+    <td height="10" style="height:10px;padding:0;font-size:0;line-height:0;">&nbsp;</td>
+  </tr>
+  <tr>
+    <td height="2" style={`height:0;padding:0;font-size:0;line-height:0;border-top:2px dashed ${hem};`}>&nbsp;</td>
+  </tr>
 </table>

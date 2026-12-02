@@ -7,12 +7,30 @@ const { project, eager = false } = Astro.props;
 const category = categories[project.category];
 const dialogId = `sheet-${project.id}`;
 const titleId = `sheet-title-${project.id}`;
-const shortStack = project.techStack.slice(0, 3);
+
+// How wide each cut is drawn, so the browser fetches a screenshot that fits it.
+// Desktop: share of the 12-column cloth (content tops out near 1360px). Tablet: full or
+// half of the 6-column cloth. Phone: one column. Panel padding is left out on purpose.
+const desktopColumns = { a: 7, b: 4, c: 3, h: 5, d: 5, e: 4, f: 3 };
+const tabletFull = ["a", "h", "e"].includes(project.area);
+const columns = desktopColumns[project.area] ?? 6;
+const panelSizes = [
+  // 3x phones fetch at 2x density: a framed screenshot gains nothing past it, and the
+  // bytes go to the first view instead.
+  "(width < 720px) and (min-resolution: 2.5dppx) 62vw",
+  "(width < 720px) 92vw",
+  `(width < 1100px) ${tabletFull ? "94vw" : "47vw"}`,
+  `min(${Math.round((columns / 12) * 100)}vw, ${Math.round((columns / 12) * 1360)}px)`,
+].join(", ");
+
+// The sheet's screenshot column: about 60% of a sheet up to 1200px wide; a phone stacks it.
+const sheetSizes = "(width < 720px) 88vw, min(54vw, 700px)";
 ---
 
 <article
   id={`project-${project.id}`}
   class="panel panel--project"
+  data-area={project.area}
   style={`grid-area: ${project.area}; --cloth: ${category.cloth};`}
 >
   <span class="stitch" aria-hidden="true"></span>
@@ -20,8 +38,8 @@ const shortStack = project.techStack.slice(0, 3);
     <Image
       src={project.image}
       alt=""
-      widths={[480, 800, 1200]}
-      sizes="(width < 720px) 92vw, (width < 1100px) 50vw, 45vw"
+      widths={[480, 800, 1200, 1600]}
+      sizes={panelSizes}
       loading={eager ? "eager" : "lazy"}
       fetchpriority={project.area === "a" ? "high" : "auto"}
       class="shot-img"
@@ -40,17 +58,33 @@ const shortStack = project.techStack.slice(0, 3);
     class="panel-open"
     aria-haspopup="dialog"
     aria-controls={dialogId}
+    commandfor={dialogId}
+    command="show-modal"
     aria-label={`Open ${project.title}${project.subject ? `, ${project.subject}` : ""}`}
   ></button>
 
-  <dialog class="sheet" id={dialogId} aria-labelledby={titleId}>
+  {/* commandfor/command and closedby open and close the sheet natively when the script
+      never runs; projectAnimation.js removes them and takes over with the unfold. */}
+  <dialog class="sheet" id={dialogId} aria-labelledby={titleId} closedby="any">
     <div class="sheet-inner">
-      <button type="button" class="sheet-close" aria-label="Close project details">
+      <button
+        type="button"
+        class="sheet-close"
+        aria-label="Close project details"
+        commandfor={dialogId}
+        command="close"
+      >
         <Icon name="mdi:close" />
       </button>
       <div class="sheet-media">
         <div class="sheet-img-scroll">
-          <Image src={project.image} alt={`Screenshot of ${project.title}`} class="sheet-img" />
+          <Image
+            src={project.image}
+            alt={`Screenshot of ${project.title}`}
+            widths={[800, 1200, 1600]}
+            sizes={sheetSizes}
+            class="sheet-img"
+          />
         </div>
       </div>
       <div class="sheet-text">
@@ -137,22 +171,16 @@ const shortStack = project.techStack.slice(0, 3);
     font-size: clamp(1.25rem, 1.6vw, var(--size-title));
   }
 
+  /* Inline flow, so a long subject wraps beside its label instead of stranding it on a line. */
   .meta {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    column-gap: 0.6rem;
     font-size: 0.9375rem;
     line-height: 1.4;
     color: var(--ink);
   }
 
   .meta .label {
+    margin-right: 0.6rem;
     color: var(--ink);
-  }
-
-  .subject {
-    min-width: 0;
   }
 
   /* One button covers the panel, so the whole cloth piece opens the sheet. */
@@ -266,14 +294,12 @@ const shortStack = project.techStack.slice(0, 3);
 
   .sheet-meta {
     margin-top: 0.5rem;
-    display: flex;
-    flex-wrap: wrap;
-    column-gap: 0.6rem;
     font-size: 0.9375rem;
     color: var(--ink);
   }
 
   .sheet-meta .label {
+    margin-right: 0.6rem;
     color: var(--ink);
   }
 
