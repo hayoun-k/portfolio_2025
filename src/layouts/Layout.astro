@@ -1,5 +1,16 @@
 ---
-const { title = "Hayoun K. · Web design and development, Los Angeles" } = Astro.props;
+const {
+	title = "Hayoun K. · Web design and development, Los Angeles",
+	description = "Hayoun K. designs and builds websites in Los Angeles: web design, technical SEO, performance optimization and custom CMS.",
+	// Utility pages (the 404, the signature preview) stay out of search results.
+	noindex = false,
+	// Pages that sew their panels in on load (src/components/sewIn.js) hide them before first paint.
+	sew = false,
+} = Astro.props;
+
+// Absolute URLs for the canonical link and link previews, from `site` in astro.config.mjs.
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL("/og.jpg", Astro.site);
 ---
 
 <!doctype html>
@@ -8,15 +19,29 @@ const { title = "Hayoun K. · Web design and development, Los Angeles" } = Astro
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="theme-color" content="#FAFAF8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.png" />
+		<link rel="icon" type="image/png" href="/favicon.png" />
 		<link rel="preload" href="/fonts/hahmlet-latin.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
 		<link rel="preload" href="/fonts/manrope-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
 		<meta name="generator" content={Astro.generator} />
-		<meta name="description" content="Hayoun K. designs and builds websites in Los Angeles: web design, technical SEO, performance optimization and custom CMS." />
+		<meta name="description" content={description} />
 		<title>{title}</title>
+		{noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+
+		<!-- Link previews (Open Graph, then Twitter/X). The image is the first view of the page. -->
+		<meta property="og:type" content="website" />
+		<meta property="og:site_name" content="Hayoun K." />
+		<meta property="og:locale" content="en_US" />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:url" content={canonical} />
+		<meta property="og:image" content={ogImage} />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta property="og:image:alt" content="The first view of Hayoun K.’s portfolio: the greeting beside the 3.1 Women’s Association project." />
+		<meta name="twitter:card" content="summary_large_image" />
 		<!-- Hide every panel but the greeting before first paint, so the cloth can be sewn in
 		     around it (src/components/sewIn.js). If that script never takes over, show all after 3s. -->
-		<script is:inline>
+		{sew && <script is:inline>
 			(function () {
 				var root = document.documentElement;
 				root.classList.add("sew");
@@ -24,10 +49,10 @@ const { title = "Hayoun K. · Web design and development, Los Angeles" } = Astro
 					if (!root.classList.contains("sew-ready")) root.classList.remove("sew");
 				}, 3000);
 			})();
-		</script>
+		</script>}
 	</head>
 	<body>
-		<a class="skip-link" href="#work">Skip to work</a>
+		<a class="skip-link" href="#main">Skip to content</a>
 		<slot />
 	</body>
 </html>
@@ -129,6 +154,13 @@ const { title = "Hayoun K. · Web design and development, Los Angeles" } = Astro
 		line-height: 1.1;
 		letter-spacing: -0.01em;
 		text-wrap: balance;
+		/* A word longer than its panel (a long title, enlarged text) breaks instead of spilling. */
+		overflow-wrap: anywhere;
+	}
+
+	/* No paragraph ends on a lone word. */
+	p {
+		text-wrap: pretty;
 	}
 
 	a {
@@ -166,9 +198,30 @@ const { title = "Hayoun K. · Web design and development, Los Angeles" } = Astro
 		line-height: 1.3;
 	}
 
+	/* Opacity, not visibility: a waiting panel stays in the tab order, the accessibility
+	   tree and find-in-page. sewIn.js shows it at once if it takes focus before its drop. */
 	.sew main .panel:not(.panel--greeting),
 	.sew footer .panel {
-		visibility: hidden;
+		opacity: 0;
+	}
+
+	/* Every panel is a cut of cloth. Its border is its own hue pulled toward ink,
+	   so where two panels meet the borders double into a darker kkiugi seam. */
+	.panel {
+		position: relative;
+		background-color: var(--cloth);
+		border: var(--seam-width) solid color-mix(in oklab, var(--cloth) 78%, var(--ink));
+	}
+
+	/* The ramie weave lives in the cloth itself; screenshots sit above it untouched. */
+	.panel::before {
+		content: "";
+		position: absolute;
+		inset: 0;
+		background-image: var(--weave);
+		mix-blend-mode: multiply;
+		opacity: 0.14;
+		pointer-events: none;
 	}
 
 	/* The dashed inner stitch every panel but the greeting carries (Ink at 30%, 7px in). */

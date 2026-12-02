@@ -73,6 +73,14 @@ function closeSheet() {
 panels.forEach((panel) => {
   const dialog = panel.querySelector("dialog");
 
+  // The markup opens and closes sheets natively for when this script never runs.
+  // Hand both over to the animated unfold here, so the two never fire together.
+  panel.querySelectorAll("[commandfor]").forEach((el) => {
+    el.removeAttribute("commandfor");
+    el.removeAttribute("command");
+  });
+  dialog.removeAttribute("closedby");
+
   panel.querySelector(".panel-open").addEventListener("click", () => openSheet(panel));
   dialog.querySelector(".sheet-close").addEventListener("click", closeSheet);
 

@@ -1,5 +1,6 @@
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { ARRIVED_LATE } from "./firstView.js";
 gsap.registerPlugin(ScrollTrigger);
 
 /* ---------- Sewing the cloth together around the greeting ----------
@@ -30,7 +31,8 @@ const TURN = 3;           // deg the outermost panel starts turned, unwinding as
 const NEAR = 1.06;        // starting scale: held above the table, nearer the eye
 const LIFT = "0 24px 60px -20px rgb(41 46 57 / 0.35)"; // the sheet lift, DESIGN.md's one shadow
 const FLAT = "0 0px 0px 0px rgb(41 46 57 / 0)";
-const FIRST_DELAY = 0.5;  // the greeting has the page to itself this long
+// The greeting has the page to itself this long; after a slow load it already has had.
+const FIRST_DELAY = ARRIVED_LATE ? 0.1 : 0.5;
 const DROP = 1.05;        // s per drop
 const LAND = 0.32;        // s into a drop when the panel reads as landed (expo.out is ~93% there)
 
@@ -148,18 +150,39 @@ function sew(panel) {
 
 if (panels.length && root.classList.contains("sew")) {
   // Take over from the CSS hide before removing it, so nothing flashes.
-  gsap.set(panels, { autoAlpha: 0 });
+  // Opacity only: hidden panels stay focusable and readable by assistive tech.
+  gsap.set(panels, { opacity: 0 });
   // Stitches wait, hidden, for their needle.
   if (!reduceMotion) gsap.set(panels.map((p) => p.querySelector(":scope > .stitch")).filter(Boolean), { opacity: 0 });
   root.classList.add("sew-ready");
   root.classList.remove("sew");
 
   let first = true;
+  const placed = new WeakSet(); // panels already dropped or shown
+
+  // Keyboard or find-in-page can reach a panel before, or while, it drops. Settle it in
+  // place straight away, so focus never sits on something invisible or still moving.
+  document.addEventListener("focusin", (e) => {
+    const panel = e.target.closest?.(".panel");
+    if (!panel || !panels.includes(panel)) return;
+    if (placed.has(panel)) {
+      // Queued or mid-drop: finish the arrival now. Its stitch still sews on schedule.
+      gsap.getTweensOf(panel).forEach((tween) => tween.progress(1));
+      return;
+    }
+    placed.add(panel);
+    gsap.set(panel, { opacity: 1 });
+    gsap.set(panel.querySelector(":scope > .stitch"), { opacity: 1 });
+  });
 
   ScrollTrigger.batch(panels, {
     start: "top 92%",
     once: true,
-    onEnter: (batch) => {
+    onEnter: (entered) => {
+      const batch = entered.filter((p) => !placed.has(p));
+      if (!batch.length) return;
+      batch.forEach((p) => placed.add(p));
+
       // Reading order: row by row, then left to right.
       batch.sort((a, b) => {
         const ra = a.getBoundingClientRect();
@@ -171,7 +194,7 @@ if (panels.length && root.classList.contains("sew")) {
       first = false;
 
       if (reduceMotion) {
-        gsap.to(batch, { autoAlpha: 1, duration: 0.35, ease: "power1.out", stagger: 0.04, delay });
+        gsap.to(batch, { opacity: 1, duration: 0.35, ease: "power1.out", stagger: 0.04, delay });
         return;
       }
 
@@ -214,7 +237,7 @@ if (panels.length && root.classList.contains("sew")) {
           },
         );
         // The opacity arrives early so the turned, lifted cut is seen falling, not fading.
-        gsap.fromTo(panel, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.18, ease: "power1.out", delay: at });
+        gsap.fromTo(panel, { opacity: 0 }, { opacity: 1, duration: 0.18, ease: "power1.out", delay: at });
         gsap.delayedCall(at + LAND, () => sew(panel));
       });
     },

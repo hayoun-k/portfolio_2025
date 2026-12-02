@@ -1,0 +1,58 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+---
+
+<Layout title="Page not found · Hayoun K." noindex>
+  <Header />
+  <main id="main" class="wrapper">
+    <section class="panel lost" style="--cloth: var(--icy-pink);" aria-labelledby="lost-title">
+      <span class="stitch" aria-hidden="true"></span>
+      <h1 class="lost-title" id="lost-title">This page isn’t here.</h1>
+      <p class="lost-line">The address may be mistyped, or the page has moved. Everything on the site lives on one page.</p>
+      <a class="lost-home" href="/#work">See the work</a>
+    </section>
+  </main>
+  <Footer />
+</Layout>
+
+<style>
+  /* One cut of cloth, tall enough to read as a page rather than a notice. */
+  .lost {
+    min-height: clamp(320px, 52vh, 520px);
+    padding: clamp(24px, 4vw, 56px);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 1rem;
+  }
+
+  .lost-title {
+    max-width: 14ch;
+    font-size: var(--size-greeting);
+    letter-spacing: -0.025em;
+    line-height: 1;
+  }
+
+  .lost-line {
+    max-width: 44ch;
+    font-size: var(--size-lead);
+    line-height: 1.4;
+  }
+
+  /* Light through the cloth on hover, like every other control. */
+  .lost-home {
+    align-self: flex-start;
+    margin-top: 0.5rem;
+    padding: 0.6rem 1.1rem;
+    border: var(--seam-width) solid var(--ink);
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.25s var(--ease-out);
+  }
+
+  .lost-home:hover {
+    background-color: var(--wax-yellow);
+  }
+</style>
