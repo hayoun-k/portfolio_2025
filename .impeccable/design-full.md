@@ -129,6 +129,11 @@ components:
     textColor: "{colors.ink}"
     rounded: "{rounded.none}"
     padding: "clamp(1.25rem, 3vw, 2.5rem)"
+  sheet-ask:
+    backgroundColor: "{colors.icy-pink}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.none}"
+    padding: "0.75rem 1rem"
   panel-about:
     backgroundColor: "{colors.soft-white}"
     textColor: "{colors.ink}"
@@ -160,6 +165,18 @@ components:
     textColor: "{colors.ink}"
   link-proof-hover:
     backgroundColor: "{colors.wax-yellow}"
+  button-home:
+    backgroundColor: "transparent"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.none}"
+    padding: "0.6rem 1.1rem"
+  button-home-hover:
+    backgroundColor: "{colors.wax-yellow}"
+  panel-lost:
+    backgroundColor: "{colors.icy-pink}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.none}"
+    padding: "clamp(24px, 4vw, 56px)"
 ---
 
 # Design System: Hayoun K. Portfolio
@@ -194,12 +211,12 @@ A soft, dyed-cloth palette in pinned proportions: mostly ground, a few cool pane
 - **Lilac** (`lilac`, oklch(77.8% 0.047 304)): about 6%, the personal cloth. Personal and community project panels, the LinkedIn contact panel, the Services heading tab (no category meaning there: it carries no project), and the small wave chip beside the About heading.
 
 ### Tertiary
-- **Icy Pink** (`icy-pink`, oklch(90.2% 0.045 8)): about 4%, the place detail. The small square pin beside Los Angeles in the greeting's foot, the pin behind the footer location mark, and the About text cut.
-- **Wax Yellow** (`wax-yellow`, oklch(92.3% 0.077 105)): about 3%, light through the cloth. Project and contact panel hover (mixed 38% into the panel's own cloth), the nav and proof-link underline band, contact button and close button hover, email hover, the greeting's type-in highlight, `::selection`.
+- **Icy Pink** (`icy-pink`, oklch(90.2% 0.045 8)): about 4%, the place detail. The small square pin beside Los Angeles in the greeting's foot, the pin behind the footer location mark, the About text cut, the single cut of the 404 page, and the ask in a project sheet's hem (the place detail as Hayoun's own voice: "Ask me about a project like this").
+- **Wax Yellow** (`wax-yellow`, oklch(92.3% 0.077 105)): about 3%, light through the cloth. Project and contact panel hover (mixed 38% into the panel's own cloth), the nav and proof-link underline band, contact button, home button and close button hover, the sheet hem's ask (mixed 38% into its Icy Pink), email hover, the greeting's type-in highlight, `::selection`.
 
 ### Neutral
 - **Soft White** (`soft-white`, oklch(98.5% 0.003 106)): the ground, about half the page. Body background, the undyed panels (greeting, the services heading and alternate service panels), the sheet surface, image mats behind screenshots, pending badges.
-- **Ink** (`ink`, oklch(30.1% 0.021 266)): about 12%. All text, focus rings, the greeting caret, the contact button outline, the hem stitch, and the darkening agent mixed into every seam.
+- **Ink** (`ink`, oklch(30.1% 0.021 266)): about 12%. All text, focus rings, the greeting caret, the contact and home button outlines, the hem stitch, and the darkening agent mixed into every seam.
 - **Ink Soft** (`ink-soft`): the footer sign-off only. Derived by mixing Ink 92% with Soft White, so it stays close to full Ink. Project and sheet meta use full Ink.
 
 ### Named Rules
@@ -221,7 +238,7 @@ A soft, dyed-cloth palette in pinned proportions: mostly ground, a few cool pane
 **Character:** Hahmlet is a contemporary Korean-designed serif with a calm, slightly calligraphic weight at 600; it names things (the greeting, project titles, services, the email). Manrope does the reading and the labeling, quiet and even.
 
 ### Hierarchy
-- **Display** (Hahmlet 600, clamp(3rem, 7vw, 5.5rem), line-height 1, -0.025em): the greeting only.
+- **Display** (Hahmlet 600, clamp(3rem, 7vw, 5.5rem), line-height 1, -0.025em): the greeting, and the 404 title (max 14ch) as the one page that has no greeting.
 - **Headline** (Hahmlet 600, clamp(1.75rem, 4.5vw, 3.75rem), line-height 1.05): the contact email.
 - **Service** (Hahmlet 600, clamp(1.75rem, 4vw, 3rem), line-height 1.1, -0.015em): the name in each service panel.
 - **Title** (Hahmlet 600, 1.75rem, line-height 1.1, -0.01em): section titles (About, Services, Contact), sheet titles; project panel titles scale clamp(1.25rem, 1.6vw, 1.75rem).
@@ -235,21 +252,23 @@ A soft, dyed-cloth palette in pinned proportions: mostly ground, a few cool pane
 - **Label** (Manrope 600, 0.8125rem, 0.06em, uppercase, line-height 1.3): category labels, the role line, the "Tech stack" heading inside a sheet.
 
 ### Named Rules
-**The Two-Voice Rule.** Hahmlet names, Manrope explains. Headings h1 to h4 are Hahmlet 600, line-height 1.1, balanced wrap; nothing else in the system uses a third family.
+**The Two-Voice Rule.** Hahmlet names, Manrope explains. Headings h1 to h4 are Hahmlet 600, line-height 1.1, balanced wrap, and break anywhere rather than spill when a word outgrows its panel; paragraphs wrap with `text-wrap: pretty` so none ends on a lone word. Nothing else in the system uses a third family.
 
 **The Labels-Sit-With-Content Rule.** The uppercase label marks a fact about the content it sits beside (a category, a status, a role). It never floats above a heading as a decorative tag.
 
 ## Layout
 
-The work cloth is a 12-column grid whose row "courses" are minmax(clamp(180px, 22vh, 240px), auto), so a course holds its height and grows only when content needs it, and nothing is clipped. Named areas tile panels of different sizes into one rectangle with no gutters: neighboring panels share their seams. On desktop the areas run `g g g g g a a a a a a a` for two courses (greeting 5 wide beside the lead client project), then `b b b b c c c h h h h h` for two courses, then `d d d d d e e e e f f f` for two. Every cut holds content; there are no empty decorative panels. Below 1100px the grid drops to 6 columns: the greeting takes a full-width course, then the projects pair or span (a; b c; h; d f; e). Below 720px it is 2 columns with auto rows, every panel full width, and screenshots take a 16:10 frame.
+The work cloth is a 12-column grid whose row "courses" are minmax(clamp(180px, 22vh, 240px), auto), so a course holds its height and grows only when content needs it, and nothing is clipped. Named areas tile panels of different sizes into one rectangle with no gutters: neighboring panels share their seams. On desktop the areas run `g g g g g a a a a a a a` for two courses (greeting 5 wide beside the lead client project), then `b b b b c c c h h h h h` for two courses, then `d d d d d e e e e f f f` for two. Every cut holds content; there are no empty decorative panels. Below 1100px the grid drops to 6 columns: the greeting takes a full-width course, then the projects pair or span (a; b c; h; d f; e); the full-width cuts (a, h, e) give their screenshot a fixed 2:1 window so it never crops to a strip. Below 720px it is 2 columns with auto rows, every panel full width, and screenshots take a 16:10 frame.
 
 Screenshots are taken out of flow (absolutely positioned, cover, top-aligned) inside their mat, so a tall image can never stretch its course; the mat flexes to fill the panel above the caption.
 
-The greeting's foot is a band set off by a 3px double rule: the role label and the Los Angeles pin with the live time share one line (wrapping when narrow), and the six tools sit below in a 3-column grid of two even rows.
+The greeting's foot is a band set off by a 3px double rule: the role label and the Los Angeles pin with the live time share one line (wrapping when narrow), and the six tools sit below in a 3-column grid of two even rows. The foot is a size container measured in em, so enlarged text drops the tools to 2 columns (under 15em) and then 1 (under 12em) instead of spilling into the next panel.
 
 The page wrapper is max 1440px with a fluid side gutter of clamp(16px, 3vw, 40px). Sections are not separated: Work, About, Services and Contact are courses of one continuous cloth, their outer seams doubling where they meet, and a single dashed Ink hem runs 10px under Contact. Panel interiors pad at three steps (small for project panels, medium for contact links, large for greeting, the services heading and contact), with the About text cut at clamp(24px, 4vw, 56px) and its heading cut at the large step and service panels at clamp(24px, 3vw, 40px).
 
 A label column (columns 1–2) carries each section's heading as a narrow tab, so short headings never fill a wide empty block. About is one course: an undyed tab and an Icy Pink text cut (3–12) that sets the lead beside the two short notes. Services follows: a Lilac tab spanning both rows, its title sticky while the services scroll, beside a 2 x 2 of services (columns 3–7 and 8–12) checkered Soft White and Mist in CSS so no two touching cuts share a hue; courses take their content's height rather than the work cloth's course. Below 1100px the tabs become strips over their content and services are 2 x 2; below 720px everything stacks and the service cloths alternate down the column. Hues are chosen so no section join puts one cloth against itself: Lilac work row, then Soft White / Icy Pink, then Lilac / Soft White and Mist, then Skyway contact. The contact row reuses the patchwork at content height: a wide Skyway panel plus one panel per profile link, each naming its network and the handle taken from its URL.
+
+Pages other than the home cloth use the same wrapper, header and footer around a single cut: the 404 is one Icy Pink panel (min-height clamp(320px, 52vh, 520px), content set at its foot) with its stitch, a display title, one lead line and a home button.
 
 ### Named Rules
 **The No-Gap Rule.** Panels in a cloth touch. Separation comes from seams and hue changes, never from gaps or whitespace between cards.
@@ -266,31 +285,34 @@ The system is flat. Panels have no shadows; depth is conveyed by hue change betw
 
 ## Shapes
 
-Every cut is square (radius 0) with no exceptions: panels, buttons, screenshot mats, the sheet, badges, tech knots, the place pin and the About chip. Line work is textile: 2px solid seams on every panel; a 1px dashed inner stitch inset 7px inside every panel except the greeting (Ink at 30%; one global `.panel > .stitch` rule); a 2px dashed Ink hem (55% opacity, 10px below) once, under the Contact row at the end of the cloth; 3px double rules at the greeting's foot (Soft White 55% toward Ink) and above the sheet's tech stack (Mist toward Ink); 1px seams around screenshots mixed 40% toward Ink.
+Every cut is square (radius 0) with no exceptions: panels, buttons, screenshot mats, the sheet, badges, tech knots, the place pin and the About chip. Line work is textile: 2px solid seams on every panel; a 1px dashed inner stitch inset 7px inside every panel except the greeting (Ink at 30%; one global `.panel > .stitch` rule), and the same stitch 7px inside the project sheet (`.sheet-stitch`, drawn with the sheet's unfold, never sewn in); a 2px dashed Ink hem (55% opacity, 10px below) once, under the Contact row at the end of the cloth; 3px double rules at the greeting's foot (Soft White 55% toward Ink) and above the sheet's tech stack (Mist toward Ink); 1px seams around screenshots mixed 40% toward Ink.
 
 ## Components
 
 ### Panel (the cloth piece)
-The unit of the whole system. A square-cut block whose background is set by one variable (its cloth) and whose 2px border is that cloth mixed 22% toward Ink. Each panel carries the ramie weave in its own `::before` layer (multiply, 14%). Greeting, About and the services heading are Soft White; service panels alternate Mist and Soft White; projects take their category's cloth.
+The unit of the whole system, defined once for every page in the layout. A square-cut block whose background is set by one variable (its cloth) and whose 2px border is that cloth mixed 22% toward Ink. Each panel carries the ramie weave in its own `::before` layer (multiply, 14%). Greeting, About and the services heading are Soft White; service panels alternate Mist and Soft White; projects take their category's cloth.
 
 ### Greeting Panel
 - **Structure:** the display greeting, the lead line, then a foot band pushed to the bottom (margin-top auto) under a 3px double rule.
-- **Foot band:** the "Frontend web developer" label and the place line (Icy Pink square pin, Los Angeles at 600, the live time at 400 in tabular figures, refreshed every 30s) on one line; below, the six tools (icon plus name, meta size) in a 3-column grid.
-- **Type-in:** the h1 holds a visually hidden copy for screen readers and an aria-hidden typed copy. Every letter is laid out from the start and hidden, so line breaks never move; letters are revealed one every 0.08s (after 0.4s) on a Wax Yellow highlight with an Ink caret riding the newest letter. When the line completes, the highlight fades (0.6s) and the caret blinks three times and rests hidden.
+- **Foot band:** the "Frontend web developer" label and the place line (Icy Pink square pin, Los Angeles at 600, the live time at 400 in tabular figures, ticking on each minute boundary; the time stays hidden until the script fills it) on one line; below, the six tools (icon plus name, meta size) in a 3-column grid.
+- **Type-in:** the h1 holds a visually hidden copy for screen readers and an aria-hidden typed copy. Every letter is laid out from the start and hidden, so line breaks never move; letters are revealed one every 0.08s (after 0.4s) on a Wax Yellow highlight with an Ink caret riding the newest letter. When the line completes, the highlight fades (0.6s) and the caret blinks three times and rests hidden. If the script arrives more than 300ms after first contentful paint (a slow load), the greeting has already been read, so it stays as it is and is never retyped.
 
 ### Project Panel (signature)
-- **Structure:** dashed inner stitch, a screenshot in a 1px-seamed Soft White mat (image absolutely positioned, cover, top-aligned), then a Hahmlet title and a meta line (label and subject, both in Ink).
+- **Structure:** dashed inner stitch, a screenshot in a 1px-seamed Soft White mat (image absolutely positioned, cover, top-aligned), then a Hahmlet title and a meta line (label and subject, both in Ink, set inline so a long subject wraps beside its label).
 - **Interaction:** one transparent button covers the whole panel, so the cloth piece is the target. Focus ring is 2px Ink, inset 8px.
 - **Hover / Focus:** light through the cloth. Background mixes to 62% cloth / 38% Wax Yellow, the seam deepens to 55% cloth, the screenshot scales to 1.02 over 0.6s; colors ease over 0.35s on the shared ease-out curve.
 - **Pending state:** a square Soft White badge with a 1px Ink border, bottom-left over the screenshot.
 
 ### Project Sheet (dialog)
 - **Shape:** square, 2px Mist-to-Ink seam, Soft White with the ramie weave, the sheet lift shadow. Up to 1200px wide, two columns (image well 1.6fr, text 1fr), each scrolling independently; single column under 720px.
-- **Close:** 44px square icon button top-right, Wax Yellow on hover.
+- **Stitch:** the sheet is cloth too, so it carries the panels' 1px dashed inner stitch (Ink at 30%), 7px inside the dialog edge. It sits above the content (the phone's pinned hem included) and below the close button, and arrives with the unfold; it is never sewn in.
+- **Close:** 44px square icon button top-right, 0.75rem in so the stitch frames it, Wax Yellow on hover. Bare on desktop; under 720px, where the text scrolls beneath it, it is pinned to the dialog and carries the sheet's own cloth (Soft White with a 1px seam, Soft White 70% toward Ink).
+- **Hem:** the sheet's last word, under a 3px double rule (Mist toward Ink). The ask is always there: "Ask me about a project like this", a mailto whose subject names the project ("About <title>"), set as an Icy Pink scrap with a 2px seam (Icy Pink 72% toward Ink), envelope icon, Manrope 600, at least 48px tall, letting Wax light through on hover and focus. Beneath it, "Visit site" and "Code" text links (Manrope 600, 0.9375rem, arrow icon, new tab, announced as such) appear only when the project's optional `site` / `code` URL is set; a project without one shows the ask alone. On desktop the hem is pinned to the foot of the text column while the description scrolls above it; under 720px it is a sticky Soft White strip at the sheet's bottom edge, in thumb reach. No motion of its own.
+- **Without script:** the panel button and close button open and close the dialog natively (`command` / `commandfor`, `closedby="any"`); the script removes those and takes over with the unfold.
 - **Tech stack:** under a 3px double rule, square Skyway knots with a 1px seam (Skyway 70% toward Ink).
 
 ### Navigation
-Hahmlet site name left; Manrope 600 links right in the order Work, About, Services, Contact. Text links reveal a Wax Yellow band from the baseline (0 to 40% height, 0.25s). Contact is the one bordered control: 2px Ink square outline, filling Wax Yellow on hover. Under 420px the header tightens and the Work link hides, since the work starts right under the header.
+Hahmlet site name left; Manrope 600 links right in the order Work, About, Services, Contact. Text links reveal a Wax Yellow band from the baseline (0 to 40% height, 0.25s). Contact is the one bordered control in the header: 2px Ink square outline, padding 0.45rem 1rem, filling Wax Yellow on hover. Every link carries an invisible hit area (8px above and below, 4px each side) so it is at least 44px tall to a finger while drawn unchanged. Links point at `/#section`, so they work from every page. Under 420px the header tightens and the Work link hides, since the work starts right under the header.
 
 ### About Panel
 One undyed Soft White panel with the standard seam and weave, padded clamp(24px, 4vw, 56px). Heading and text split 5:7: the Hahmlet "About" title with a square Lilac chip (1.75rem, 4px padding) holding a wave icon, and up to three paragraphs at max 62ch, the first set at lead size.
@@ -301,8 +323,14 @@ A second, smaller cloth: a Soft White heading panel and four service panels alte
 ### Contact Row
 A wide Skyway panel holding the Hahmlet title and the email as the page's largest link (2px underline, Wax Yellow on hover), followed by one cloth panel per profile (GitHub in Mist, LinkedIn in Lilac) with icon and Hahmlet name; they take the light-through hover. A footer sign-off in Ink Soft (the token's only use) carries a small Icy Pink square behind the location pin.
 
+### Home Button
+The bordered control outside the header, used on the 404 page to return to the work: Manrope 600, 2px Ink square outline, padding 0.6rem 1.1rem, no underline, filling Wax Yellow on hover (0.25s ease-out). It is the contact button's sibling, one step larger.
+
+### Email Signature
+The system carried into Outlook (`src/components/esig.astro`, previewed at `/sigPreview`): a 440px cloth of two courses cut at different lines, then the dashed hem. Course 1: the undyed name panel (no stitch, like the greeting; Hahmlet name, a 3px double rule, the role and an Icy Pink place patch) beside GitHub on Mist; course 2: contact on Skyway beside the site on Soft White. Email clients drop web fonts, stylesheets and `color-mix()`, so it is table layout with inline styles, fixed heights, and seams and stitches pre-mixed in OKLab to solid hex (seam = cloth 78% toward Ink, stitch = Ink 30% over the cloth). Labels are 11px uppercase Manrope 600; values are 16px Hahmlet 600, underlined. Its stitch sits 6px in rather than 7px.
+
 ### Motion
-- **Sew-in:** the greeting is the only panel on screen at first paint. Every other panel is hidden before paint by a `sew` class on <html> (dropped after 3s if the script never runs) and is laid onto the cloth like a cut of fabric: it starts up to 160px above (18% of the viewport height, at least 80px) and up to 180px out to its own side in proportion to its distance from the page's centre line, turned up to 3° away from the centre, at 1.06 scale and carrying the sheet's lift shadow, then settles flat, square and shadowless (1.05s expo.out; opacity arrives in its first 0.18s so the fall itself is seen). Panels drop one after another in reading order (stagger capped at 0.08s / 0.6s per batch); the first view starts 0.5s after load, the rest arrive section by section via ScrollTrigger.batch at 92% of the viewport. While the first view drops, `main` is clipped at the nav's lower edge so the top row slides out from under the nav. Centred cuts, and every cut in the one-column phone layout, drop straight down. `body` clips horizontal overflow. The shadow is the One-Lift Rule's sheet shadow, borrowed only while a panel is in the air; at rest the sheet is still the only lifted object.
+- **Sew-in:** the greeting is the only panel on screen at first paint. Every other panel is hidden before paint by a `sew` class on <html> (only on pages that pass `sew`; dropped after 3s if the script never runs). Waiting panels are hidden by opacity only, never visibility, so they stay in the tab order, the accessibility tree and find-in-page; a panel that takes focus before or during its drop settles in place at once. Each panel is laid onto the cloth like a cut of fabric: it starts up to 160px above (18% of the viewport height, at least 80px) and up to 180px out to its own side in proportion to its distance from the page's centre line, turned up to 3° away from the centre, at 1.06 scale and carrying the sheet's lift shadow, then settles flat, square and shadowless (1.05s expo.out; opacity arrives in its first 0.18s so the fall itself is seen). Panels drop one after another in reading order (stagger capped at 0.08s / 0.6s per batch); the first view starts 0.5s after load (0.1s after a slow load), the rest arrive section by section via ScrollTrigger.batch at 92% of the viewport. While the first view drops, `main` is clipped at the nav's lower edge so the top row slides out from under the nav. Centred cuts, and every cut in the one-column phone layout, drop straight down. `body` clips horizontal overflow. The shadow is the One-Lift Rule's sheet shadow, borrowed only while a panel is in the air; at rest the sheet is still the only lifted object.
 - **Stitch-in (needle and thread):** every panel but the greeting is sewn on its own clock, 0.32s into its drop (once it reads as landed), never tied to the batch. A temporary SVG over the stitch traces it from the top-left corner clockwise (top, right, bottom, left) at about 1300px/s, clamped to 0.9–1.8s per panel, power1.inOut. The dashed thread appears one whole stitch at a time (6px pitch: 3px dash, 3px gap) behind a 4px square Ink needle; when the loop closes the real CSS stitch takes over, the needle lifts 6px and fades (0.25s) and the SVG is removed.
 - **Greeting type-in:** the second load moment, described under Greeting Panel. Together with the sew-in, these are the only load animations.
 - **Unfold:** a GSAP Flip fit scales the dialog from the clicked panel's screenshot to its full size (0.45s power3.out), then the text and close button fade up 12px (0.3s, 0.04s stagger). Closing reverses it (0.35s power3.inOut) and may interrupt an unfold.
@@ -313,12 +341,15 @@ A wide Skyway panel holding the Hahmlet title and the email as the page's larges
 
 ### Do:
 - **Do** build new content as a panel in the cloth: square, 2px seam mixed from its own cloth toward Ink, touching its neighbors.
-- **Do** pick a panel's cloth by role: Soft White for undyed content panels (greeting, About, the services heading), Skyway for client work and contact, Morning Mist for demos, supporting links and alternate service panels, Lilac for personal and community work and the About chip only, Icy Pink only for small place details.
+- **Do** pick a panel's cloth by role: Soft White for undyed content panels (greeting, About, the services heading), Skyway for client work and contact, Morning Mist for demos, supporting links and alternate service panels, Lilac for personal and community work and the About chip only, Icy Pink only for small place details and the sheet hem's ask.
 - **Do** pair every category color with its text label.
 - **Do** answer hover on a panel that is a control with light: mix Wax Yellow into the existing cloth (62/38) rather than lifting, shadowing or recoloring.
 - **Do** set names and titles in Hahmlet 600 and everything read in Manrope, all in Ink, meta lines included.
 - **Do** keep Soft White the dominant surface, roughly half of any view.
 - **Do** provide a reduced-motion path (opacity only, or the final state) for any new motion.
+- **Do** hide content waiting to animate in by opacity only, so it stays focusable and findable, and settle it at once when it takes focus.
+- **Do** give every control a 44px target, with an invisible hit area where the drawn control is smaller.
+- **Do** pre-mix seam and stitch colors to solid hex wherever `color-mix()` cannot run (email), using the same ratios as the site.
 
 ### Don't:
 - **Don't** use Wax Yellow as a resting fill or panel color.

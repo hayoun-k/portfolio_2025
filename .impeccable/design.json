@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-30T00:00:00Z",
+  "generatedAt": "2026-12-01T00:00:00Z",
   "title": "Design System: Hayoun K. Portfolio",
   "extensions": {
     "colorMeta": {
@@ -129,7 +129,7 @@
     "typographyMeta": {
       "display": {
         "displayName": "Display",
-        "purpose": "The greeting only."
+        "purpose": "The greeting, and the 404 title as the one page with no greeting."
       },
       "headline": {
         "displayName": "Headline",
@@ -313,6 +313,14 @@
       "css": ".ds-btn-contact { display: inline-block; padding: 0.45rem 1rem; border: 2px solid #292e39; border-radius: 0; color: #292e39; font-family: Manrope, system-ui, sans-serif; font-weight: 600; font-size: 1rem; text-decoration: none; transition: background-color 0.25s cubic-bezier(0.16,1,0.3,1); } .ds-btn-contact:hover { background-color: #ede9ad; } .ds-btn-contact:focus-visible { outline: 2px solid #292e39; outline-offset: 3px; }"
     },
     {
+      "name": "Home Button",
+      "kind": "button",
+      "refersTo": "button-home",
+      "description": "The bordered control outside the header (404 page): square 2px Ink outline, one step larger than Contact, Wax Yellow fill on hover.",
+      "html": "<a class=\"ds-btn-home\" href=\"#\">See the work</a>",
+      "css": ".ds-btn-home { display: inline-block; padding: 0.6rem 1.1rem; border: 2px solid #292e39; border-radius: 0; color: #292e39; font-family: Manrope, system-ui, sans-serif; font-weight: 600; font-size: 1.125rem; text-decoration: none; background: transparent; transition: background-color 0.25s cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn-home:hover { background-color: #ede9ad; } .ds-btn-home:focus-visible { outline: 2px solid #292e39; outline-offset: 3px; }"
+    },
+    {
       "name": "Navigation",
       "kind": "nav",
       "refersTo": "button-contact",
@@ -332,9 +340,9 @@
       "name": "Project Sheet",
       "kind": "custom",
       "refersTo": "sheet",
-      "description": "The unfolded dialog: square, Mist seam, Soft White with weave, the only lifted object.",
+      "description": "The unfolded dialog: square, Mist seam, Soft White with weave, the panels' dashed inner stitch 7px in, the only lifted object. Ends on a hem: an Icy Pink \"Ask me about a project like this\" mailto (subject names the project), with Visit site / Code links only where a URL exists.",
       "html": "<div class=\"ds-sheet\"><button class=\"ds-close\" aria-label=\"Close\"><svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z\"/></svg></button><div class=\"ds-well\"></div><div><h3 class=\"ds-sheet-title\">Website Development</h3><p class=\"ds-sheet-body\">Designed and built a bilingual site with a CMS the team edits themselves.</p></div></div>",
-      "css": ".ds-sheet { position: relative; width: 560px; padding: 1.5rem; display: grid; grid-template-columns: 1.6fr 1fr; gap: 1.5rem; background: #fafaf8; border: 2px solid color-mix(in oklab, #cfdfdb 60%, #292e39); box-shadow: 0 24px 60px -20px rgb(41 46 57 / 0.35); color: #292e39; font-family: Manrope, system-ui, sans-serif; } .ds-well { min-height: 180px; background: #cfdfdb; border: 1px solid color-mix(in oklab, #cfdfdb 50%, #292e39); } .ds-close { position: absolute; top: 0.5rem; right: 0.5rem; width: 44px; height: 44px; display: grid; place-items: center; border: 0; background: none; color: #292e39; cursor: pointer; transition: background-color 0.2s cubic-bezier(0.16,1,0.3,1); } .ds-close:hover { background: #ede9ad; } .ds-close:focus-visible { outline: 2px solid #292e39; outline-offset: 3px; } .ds-sheet-title { margin: 1.5rem 0 0; font-family: Hahmlet, Georgia, serif; font-weight: 600; font-size: 1.5rem; line-height: 1.1; } .ds-sheet-body { margin: 1rem 0 0; font-size: 1rem; line-height: 1.65; }"
+      "css": ".ds-sheet { position: relative; width: 560px; padding: 1.5rem; display: grid; grid-template-columns: 1.6fr 1fr; gap: 1.5rem; background: #fafaf8; border: 2px solid color-mix(in oklab, #cfdfdb 60%, #292e39); box-shadow: 0 24px 60px -20px rgb(41 46 57 / 0.35); color: #292e39; font-family: Manrope, system-ui, sans-serif; } .ds-well { min-height: 180px; background: #cfdfdb; border: 1px solid color-mix(in oklab, #cfdfdb 50%, #292e39); } .ds-close { position: absolute; top: 0.75rem; right: 0.75rem; z-index: 1; width: 44px; height: 44px; display: grid; place-items: center; border: 0; background: none; color: #292e39; cursor: pointer; transition: background-color 0.2s cubic-bezier(0.16,1,0.3,1); } .ds-close:hover { background: #ede9ad; } .ds-close:focus-visible { outline: 2px solid #292e39; outline-offset: 3px; } .ds-sheet-title { margin: 1.5rem 0 0; font-family: Hahmlet, Georgia, serif; font-weight: 600; font-size: 1.5rem; line-height: 1.1; } .ds-sheet-body { margin: 1rem 0 0; font-size: 1rem; line-height: 1.65; } .ds-sheet::after { content: \"\"; position: absolute; inset: 7px; border: 1px dashed color-mix(in oklab, #292e39 30%, transparent); pointer-events: none; }"
     },
     {
       "name": "About Panel",
@@ -351,6 +359,14 @@
       "description": "Services courses of the one cloth: a narrow Lilac heading tab with a sticky title, service panels alternating Mist and Soft White with a dashed inner stitch, Hahmlet names, a one-line description, a proof link at the foot with a Wax band and arrow nudge; no panel glow; no hem of its own.",
       "html": "<div class=\"ds-svc\"><div class=\"ds-svc-head\"><h2 class=\"ds-svc-title\">Services</h2></div><div class=\"ds-svc-panel\" style=\"--cloth: #cfdfdb\"><span class=\"ds-svc-stitch\"></span><h3 class=\"ds-svc-name\">Performance</h3><p class=\"ds-svc-line\">Fast, lightweight pages served from the edge.</p><a class=\"ds-proof\" href=\"#\"><span>See Maple &amp; Moss</span><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11H4z\"/></svg></a></div><div class=\"ds-svc-panel\" style=\"--cloth: #fafaf8\"><span class=\"ds-svc-stitch\"></span><h3 class=\"ds-svc-name\">Custom CMS</h3><p class=\"ds-svc-line\">A CMS your team can update themselves.</p><a class=\"ds-proof\" href=\"#\"><span>See the Sanity build</span><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11H4z\"/></svg></a></div></div>",
       "css": ".ds-svc { position: relative; width: 720px; display: grid; grid-template-columns: 3fr 5fr 4fr; grid-auto-rows: minmax(220px, auto); margin-bottom: 1.5rem; color: #292e39; font-family: Manrope, system-ui, sans-serif; } .ds-svc::after { content: \"\"; position: absolute; left: 0; right: 0; bottom: -10px; border-bottom: 2px dashed #292e39; opacity: 0.55; } .ds-svc-head { padding: 28px; background: #fafaf8; border: 2px solid color-mix(in oklab, #fafaf8 78%, #292e39); } .ds-svc-title { margin: 0; font-family: Hahmlet, Georgia, serif; font-weight: 600; font-size: 1.75rem; line-height: 1.1; } .ds-svc-panel { position: relative; min-width: 0; padding: 28px; display: flex; flex-direction: column; gap: 0.6rem; background: var(--cloth); border: 2px solid color-mix(in oklab, var(--cloth) 78%, #292e39); } .ds-svc-stitch { position: absolute; inset: 7px; border: 1px dashed color-mix(in oklab, #292e39 30%, transparent); pointer-events: none; } .ds-svc-name { margin: 0; font-family: Hahmlet, Georgia, serif; font-weight: 600; font-size: 2rem; line-height: 1.1; letter-spacing: -0.015em; } .ds-svc-line { margin: 0; max-width: 44ch; font-size: 1rem; line-height: 1.6; } .ds-proof { margin-top: auto; padding-top: 0.5rem; align-self: flex-start; color: inherit; font-size: 1rem; font-weight: 600; text-decoration: none; background-image: linear-gradient(#ede9ad, #ede9ad); background-size: 100% 0; background-position: 0 85%; background-repeat: no-repeat; transition: background-size 0.25s cubic-bezier(0.16,1,0.3,1); } .ds-proof span { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; } .ds-proof svg { display: inline-block; width: 1.1em; height: 1.1em; margin-left: 0.3em; vertical-align: -0.15em; transition: transform 0.25s cubic-bezier(0.16,1,0.3,1); } .ds-proof:hover { background-size: 100% 40%; } .ds-proof:hover svg { transform: translateX(3px); } .ds-proof:focus-visible { outline: 2px solid #292e39; outline-offset: 3px; }"
+    },
+    {
+      "name": "Email Signature",
+      "kind": "custom",
+      "refersTo": "panel-greeting",
+      "description": "The cloth carried into Outlook: table layout, inline styles, seams and stitches pre-mixed to solid hex because email drops color-mix().",
+      "html": "<table class=\"ds-sig\" role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\"><tr><td class=\"ds-sig-name\"><p class=\"ds-sig-n\">Hayoun K.</p><p class=\"ds-sig-role\">Web designer &amp; developer</p></td><td class=\"ds-sig-mist\"><div class=\"ds-sig-stitch\"><span class=\"ds-sig-label\">GitHub</span><a class=\"ds-sig-val\" href=\"#\">hayoun-k</a></div></td></tr></table>",
+      "css": ".ds-sig { width: 440px; border-collapse: separate; } .ds-sig td { vertical-align: top; } .ds-sig-name { width: 236px; height: 92px; padding: 16px 18px; background: #fafaf8; border: 2px solid #c7c9ca; } .ds-sig-n { margin: 0; font-family: Hahmlet, Georgia, serif; font-size: 24px; line-height: 28px; font-weight: 600; letter-spacing: -0.02em; color: #292e39; } .ds-sig-role { margin: 12px 0 0; padding-top: 9px; border-top: 3px double #95979d; font-family: Manrope, Helvetica, Arial, sans-serif; font-size: 13px; line-height: 18px; color: #292e39; } .ds-sig-mist { width: 144px; padding: 6px; background: #cfdfdb; border: 2px solid #a7b4b5; } .ds-sig-stitch { height: 106px; padding: 10px 12px; border: 1px dashed #99a5a7; display: flex; flex-direction: column; justify-content: space-between; box-sizing: border-box; } .ds-sig-label { font-family: Manrope, Helvetica, Arial, sans-serif; font-size: 11px; line-height: 14px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #292e39; } .ds-sig-val { font-family: Hahmlet, Georgia, serif; font-size: 16px; line-height: 20px; font-weight: 600; letter-spacing: -0.01em; color: #292e39; } .ds-sig-val:hover { background: #ede9ad; } .ds-sig-val:focus-visible { outline: 2px solid #292e39; outline-offset: 2px; }"
     }
   ],
   "narrative": {
@@ -392,7 +408,7 @@
       },
       {
         "name": "The Two-Voice Rule",
-        "body": "Hahmlet names, Manrope explains. Headings h1 to h4 are Hahmlet 600, line-height 1.1, balanced wrap; nothing else in the system uses a third family.",
+        "body": "Hahmlet names, Manrope explains. Headings h1 to h4 are Hahmlet 600, line-height 1.1, balanced wrap, and break anywhere rather than spill when a word outgrows its panel; paragraphs wrap with `text-wrap: pretty` so none ends on a lone word. Nothing else in the system uses a third family.",
         "section": "typography"
       },
       {
@@ -412,13 +428,16 @@
       }
     ],
     "dos": [
-      "**Do** build new content as a panel in the cloth: square, 2px seam mixed from its own cloth toward Ink, touching its neighbors.",
-      "**Do** pick a panel's cloth by role: Soft White for undyed content panels (greeting, About, the services heading), Skyway for client work and contact, Morning Mist for demos, supporting links and alternate service panels, Lilac for personal and community work and the About chip only, Icy Pink only for small place details.",
-      "**Do** pair every category color with its text label.",
-      "**Do** answer hover on a panel that is a control with light: mix Wax Yellow into the existing cloth (62/38) rather than lifting, shadowing or recoloring.",
-      "**Do** set names and titles in Hahmlet 600 and everything read in Manrope, all in Ink, meta lines included.",
-      "**Do** keep Soft White the dominant surface, roughly half of any view.",
-      "**Do** provide a reduced-motion path (opacity only, or the final state) for any new motion."
+      "Do build new content as a panel in the cloth: square, 2px seam mixed from its own cloth toward Ink, touching its neighbors.",
+      "Do pick a panel's cloth by role: Soft White for undyed content panels (greeting, About, the services heading), Skyway for client work and contact, Morning Mist for demos, supporting links and alternate service panels, Lilac for personal and community work and the About chip only, Icy Pink only for small place details and the sheet hem's ask.",
+      "Do pair every category color with its text label.",
+      "Do answer hover on a panel that is a control with light: mix Wax Yellow into the existing cloth (62/38) rather than lifting, shadowing or recoloring.",
+      "Do set names and titles in Hahmlet 600 and everything read in Manrope, all in Ink, meta lines included.",
+      "Do keep Soft White the dominant surface, roughly half of any view.",
+      "Do provide a reduced-motion path (opacity only, or the final state) for any new motion.",
+      "Do hide content waiting to animate in by opacity only, so it stays focusable and findable, and settle it at once when it takes focus.",
+      "Do give every control a 44px target, with an invisible hit area where the drawn control is smaller.",
+      "Do pre-mix seam and stitch colors to solid hex wherever `color-mix()` cannot run (email), using the same ratios as the site."
     ],
     "donts": [
       "**Don't** use Wax Yellow as a resting fill or panel color.",
