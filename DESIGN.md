@@ -129,6 +129,11 @@ components:
     textColor: "{colors.ink}"
     rounded: "{rounded.none}"
     padding: "clamp(1.25rem, 3vw, 2.5rem)"
+  sheet-ask:
+    backgroundColor: "{colors.icy-pink}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.none}"
+    padding: "0.75rem 1rem"
   panel-about:
     backgroundColor: "{colors.soft-white}"
     textColor: "{colors.ink}"
@@ -160,6 +165,18 @@ components:
     textColor: "{colors.ink}"
   link-proof-hover:
     backgroundColor: "{colors.wax-yellow}"
+  button-home:
+    backgroundColor: "transparent"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.none}"
+    padding: "0.6rem 1.1rem"
+  button-home-hover:
+    backgroundColor: "{colors.wax-yellow}"
+  panel-lost:
+    backgroundColor: "{colors.icy-pink}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.none}"
+    padding: "clamp(24px, 4vw, 56px)"
 ---
 
 # Design System: Hayoun K. Portfolio
@@ -168,7 +185,7 @@ components:
 Name: Hayoun K. Portfolio
 Colors: primary: skyway #adbed3; secondary: morning-mist #cfdfdb; tertiary: icy-pink #fbd3d9; neutral: soft-white #fafaf8; secondary: lilac #bdb0d0; tertiary: wax-yellow #ede9ad; neutral: ink #292e39 (+1 more in the sidecar)
 Fonts: Hahmlet (display, headline, service, title, name); Manrope (lead, body, sheet-body, nav, meta, knot, label)
-Spacing: seam 2px, panel-sm clamp(14px, 1.6vw, 22px), panel-md clamp(16px, 2vw, 28px), panel-lg clamp(20px, 3vw, 44px), gutter clamp(16px, 3vw, 40px), course clamp(180px, 22vh, 240px) (+1 more in the frontmatter)
+Spacing: seam 2px, panel-sm clamp(14px, 1.6vw, 22px), panel-md clamp(16px, 2vw, 28px), panel-lg clamp(20px, 3vw, 44px), gutter clamp(16px, 3vw, 40px), course clamp(180px, 22vh, 240px)
 Radius: none 0
 North Star: "The Jogakbo"
 Rules:
@@ -195,5 +212,6 @@ Don't:
 - Don't add load animations beyond the sew-in (with its stitch-in) and the greeting type-in.
 Do:
 - Do build new content as a panel in the cloth: square, 2px seam mixed from its own cloth toward Ink, touching its neighbors.
-- (+6 more)
+- (+9 more)
+Map: src/components/esig.astro
 Full: .impeccable/design-full.md (read a section when you need its detail)

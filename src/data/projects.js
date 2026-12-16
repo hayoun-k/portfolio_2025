@@ -1,5 +1,5 @@
-import March1Women from "../assets/image/works/march1womenusa.png";
-import MapleMoss from "../assets/image/works/maple-moss.png"; // TODO: replace with a screenshot of https://maple-moss-test.pages.dev/
+import March1Women from "../assets/image/works/march1womenusa.webp";
+import MapleMoss from "../assets/image/works/maple-moss.webp";
 import LandingPage from "../assets/image/works/landing-page_2.png";
 import Chart from "../assets/image/works/js-simulation-chart.png";
 import ScoutPic from "../assets/image/works/photo-search-app.jpg";
@@ -10,6 +10,9 @@ import ProperHoldings from "../assets/image/works/properholdings.jpg";
  * Categories pick the panel’s cloth:
  * client → skyway, demo → morning mist, community/personal → lilac.
  * The label always travels with the color, so color is never the only signal.
+ *
+ * Optional `site` and `code` URLs appear as "Visit site" / "Code" in the sheet's hem.
+ * Leave them empty when a project has no public link: the hem then shows only the ask.
  */
 export const categories = {
   client: { label: "Client", cloth: "var(--skyway)" },
@@ -21,6 +24,8 @@ export const categories = {
 export const projects = [
   {
     id: "march1",
+    site: "https://march1womenusa.org/",
+    code: "",
     area: "a",
     image: March1Women,
     title: "3.1 Women’s Association",
@@ -33,12 +38,13 @@ export const projects = [
   },
   {
     id: "maple-moss",
+    site: "https://maple-moss-test.pages.dev/",
+    code: "",
     area: "b",
     image: MapleMoss,
     title: "Maple & Moss",
     subject: "Café website with an AI chatbot",
     category: "demo",
-    pending: "Screenshot updating",
     techStack: [
       "Cloudflare Pages & Pages Functions",
       "Workers AI",
@@ -81,6 +87,8 @@ export const projects = [
   },
   {
     id: "starforce",
+    site: "",
+    code: "",
     area: "d",
     image: Chart,
     title: "Maplestory Simulator",
@@ -92,6 +100,8 @@ export const projects = [
   },
   {
     id: "scoutpic",
+    site: "https://nextjs-image-search-app.vercel.app/",
+    code: "",
     area: "e",
     image: ScoutPic,
     title: "ScoutPicFinder",
@@ -103,6 +113,8 @@ export const projects = [
   },
   {
     id: "oreobot",
+    site: "",
+    code: "",
     area: "f",
     image: Oreobot,
     title: "Oreobot",
