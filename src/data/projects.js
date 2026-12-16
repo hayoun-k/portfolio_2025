@@ -1,4 +1,4 @@
-import March1Women from "../assets/image/works/march1womenusa.png";
+import March1Women from "../assets/image/works/march1womenusa.webp";
 import MapleMoss from "../assets/image/works/maple-moss.webp";
 import LandingPage from "../assets/image/works/landing-page_2.png";
 import Chart from "../assets/image/works/js-simulation-chart.png";
